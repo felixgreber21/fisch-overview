@@ -1,32 +1,32 @@
 {
- "generatedAt": 1796138022694,
- "example": true,
- "exampleNote": "Beispieldaten, nicht live. Werden beim ersten Lauf des Workflows \"Daten holen & veröffentlichen\" ersetzt.",
+ "generatedAt": 1796140114057,
+ "example": false,
+ "exampleNote": null,
  "today": "2026-12-01",
  "sources": {
   "vowis-bodensee": {
    "status": "ok",
-   "lastAttempt": 1796138022694,
+   "lastAttempt": 1796140114057,
    "message": null,
-   "lastSuccess": 1796138022694
+   "lastSuccess": 1796140114057
   },
   "vowis-abfluss": {
    "status": "ok",
-   "lastAttempt": 1796138022694,
+   "lastAttempt": 1796140114057,
    "message": null,
-   "lastSuccess": 1796138022694
+   "lastSuccess": 1796140114057
   },
   "ages-badegewaesser": {
    "status": "ok",
-   "lastAttempt": 1796138022694,
+   "lastAttempt": 1796140114057,
    "message": null,
-   "lastSuccess": 1796138022694
+   "lastSuccess": 1796140114057
   },
   "open-meteo": {
    "status": "ok",
-   "lastAttempt": 1796138022694,
+   "lastAttempt": 1796140114057,
    "message": null,
-   "lastSuccess": 1796138022694
+   "lastSuccess": 1796140114057
   }
  }
 }
