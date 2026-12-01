@@ -1,0 +1,109 @@
+{
+  "_hinweis": "Regelbasierte Fangchancen. Jeder Faktor hat Gewicht, Evidenz-Label und Quelle. Gewichte werden nur über verfügbare Faktoren normiert. Temperaturbereiche: Adulte, nach LfU Bayern (Reinartz 2007), Kap. 3.2.8, die sich auf Küttel et al. (2002) stützt. 'zero_lo'/'zero_hi' = Temperatur, bei der der Temperaturfaktor 0 erreicht; dazwischen linear.",
+  "quellen": {
+    "lfu2007": {
+      "titel": "Reinartz, R. (2007): Auswirkungen der Gewässererwärmung auf die Physiologie und Ökologie der Süßwasserfische Bayerns. Literaturstudie im Auftrag des Bayerischen Landesamtes für Umwelt, Kap. 3.2.8",
+      "url": "https://www.nid.bayern.de/doc/Auswirkungen%20der%20Gew%C3%A4ssererw%C3%A4rmung-Literaturstudie%20LFU%20Bayern_Datum.pdf"
+    }
+  },
+  "faktoren": {
+    "temperatur": { "gewicht": 0.5, "evidenz": "stark", "label": "Wassertemperatur", "quelle": "lfu2007", "erklaerung": "Liegt die Wassertemperatur im Optimumsbereich der Art (Adulte), ist der Faktor 1. Außerhalb sinkt er linear bis 0 an der kritischen Grenze. Bei geschätzter Temperatur zählt der Faktor nur halb (Unsicherheit)." },
+    "tageszeit": { "gewicht": 0.25, "evidenz": "Heuristik", "label": "Tageszeit / Dämmerung", "quelle": null, "erklaerung": "Anglerheuristik: Dämmerung (±90 min um Sonnenauf- und -untergang) gilt als gute Beißzeit. Für die Aktivitätsmuster je Art wurde keine geprüfte Quelle gefunden." },
+    "wetter": { "gewicht": 0.1, "evidenz": "Heuristik", "label": "Wetterstabilität / Luftdrucktrend", "quelle": null, "erklaerung": "Stabiler oder langsam fallender Luftdruck gilt als günstig, schnelle Änderungen (> 4 hPa in 6 h) als ungünstig. Keine belastbare Studie gefunden, deshalb gering gewichtet." },
+    "pegel": { "gewicht": 0.1, "evidenz": "Heuristik", "label": "Pegeltrend / Trübung", "quelle": null, "erklaerung": "Schnell steigender Pegel oder Abfluss bzw. starke Trübung gilt als ungünstig, leicht steigender Abfluss im Fließgewässer als neutral bis günstig. Nur wenn Messdaten vorliegen." },
+    "mond": { "gewicht": 0.05, "evidenz": "Heuristik", "label": "Mondphase", "quelle": null, "erklaerung": "Voll- und Neumond werden in der Anglerliteratur oft als günstig genannt. Eine geprüfte Studie wurde nicht gefunden; die Studienlage gilt als widersprüchlich. Sehr gering gewichtet." }
+  },
+  "warnungen": {
+    "gewitter_wmo": [95, 96, 99],
+    "eis": "Bei wahrscheinlicher Eisbedeckung wird kein Score gezeigt.",
+    "hochwasser": "Bei Überschreiten des Grenzwerts in config/waters.json wird kein Score gezeigt."
+  },
+  "arten": {
+    "bachforelle": {
+      "name": "Bachforelle", "latein": "Salmo trutta fario", "scorebar": true, "aktivitaet": "daemmerung", "svg": "salmonide",
+      "temperatur": { "opt": [4, 19], "zero_lo": 0, "zero_hi": 25, "quelle": "lfu2007", "beleg": "Optimumsbereich 4–19 °C, unterer kritischer Bereich 0–4 °C (Elliott 1981); obere kritische Temperatur 25 °C (Müller 1997); Vorzugstemperatur 14–17 °C." }
+    },
+    "regenbogenforelle": {
+      "name": "Regenbogenforelle", "latein": "Oncorhynchus mykiss", "scorebar": true, "aktivitaet": "daemmerung", "svg": "salmonide",
+      "temperatur": { "opt": [10, 22], "zero_lo": 0, "zero_hi": 26, "quelle": "lfu2007", "beleg": "Optimumsbereich 10–22 °C, kritische Bereiche 0–9 °C und 19–30 °C (Elliott 1981); kritische Temperatur 26 °C (Müller 1997); Vorzugstemperatur 16–19 °C." }
+    },
+    "bachsaibling": {
+      "name": "Bachsaibling", "latein": "Salvelinus fontinalis", "scorebar": true, "aktivitaet": "daemmerung", "svg": "salmonide",
+      "temperatur": { "opt": [8, 20], "zero_lo": 0, "zero_hi": 25, "quelle": "lfu2007", "beleg": "Optimumsbereich 8–20 °C, kritische Bereiche 0–7 °C und 20–29 °C (Elliott 1981); obere Grenze 25 °C (IULT, Varley 1967); Vorzugstemperatur 14–16 °C." }
+    },
+    "seeforelle": {
+      "name": "Seeforelle", "latein": "Salmo trutta lacustris", "scorebar": true, "aktivitaet": "daemmerung", "svg": "salmonide",
+      "temperatur": { "opt": [null, 16], "zero_lo": null, "zero_hi": 23, "quelle": "lfu2007", "beleg": "Nur Obergrenze belegt: Störtemperatur 16–23 °C je nach Jahreszeit (EIFAC 1969). Untere Grenze ohne Quelle, daher dort kein Abzug." }
+    },
+    "seesaibling": {
+      "name": "Seesaibling", "latein": "Salvelinus umbla", "scorebar": true, "aktivitaet": "daemmerung", "svg": "salmonide",
+      "temperatur": null,
+      "temperatur_hinweis": "In der LfU-Studie kein Abschnitt zum Seesaibling (Adulte). Temperaturfaktor Gewicht 0. Laut IBKF hält er sich im Sommer in kühleren Tiefen auf."
+    },
+    "felchen": {
+      "name": "Felchen", "latein": "Coregonus sp.", "scorebar": true, "aktivitaet": "tag", "svg": "felchen",
+      "temperatur": null,
+      "temperatur_hinweis": "Keine Temperaturbereiche in der LfU-Studie. Temperaturfaktor Gewicht 0. Laut IBKF im Sommer im kühleren Freiwasser."
+    },
+    "hecht": {
+      "name": "Hecht", "latein": "Esox lucius", "scorebar": true, "aktivitaet": "tag", "svg": "hecht",
+      "temperatur": { "opt": [9, 25], "zero_lo": 0, "zero_lo_heuristik": true, "zero_hi": 30, "quelle": "lfu2007", "beleg": "Optimumsbereich 9–25 °C (Elliott 1981); ab 30 °C kritischer Bereich, Vorzugstemperatur 24–26 °C (Müller 1997). Untere Grenze ohne Quelle: Abfall über 9 K (Heuristik)." }
+    },
+    "zander": {
+      "name": "Zander", "latein": "Sander lucioperca", "scorebar": true, "aktivitaet": "nacht", "svg": "barsch",
+      "temperatur": { "opt": [12, 30], "zero_lo": 2, "zero_lo_heuristik": true, "zero_hi": 32, "quelle": "lfu2007", "beleg": "Optimumsbereich 12–30 °C, 32–37 °C kritisch (Elliott 1981); Präferenztemperatur 24 °C (Hokanson 1977). Untere Grenze ohne Quelle: Abfall über 10 K (Heuristik)." }
+    },
+    "flussbarsch": {
+      "name": "Flussbarsch (Egli)", "latein": "Perca fluviatilis", "scorebar": true, "aktivitaet": "tag", "svg": "barsch",
+      "temperatur": { "opt": [8, 27], "zero_lo": 0, "zero_hi": 30, "quelle": "lfu2007", "beleg": "Vorzugstemperatur 8–27 °C (weiter Bereich, Müller 1997), enger 20–25 °C; obere kritische Temperatur 30 °C (Müller 1997)." }
+    },
+    "karpfen": {
+      "name": "Karpfen", "latein": "Cyprinus carpio", "scorebar": true, "aktivitaet": "daemmerung", "svg": "karpfen",
+      "temperatur": { "opt": [15, 32], "zero_lo": 5, "zero_hi": 36, "quelle": "lfu2007", "beleg": "Optimumsbereich 15–32 °C, unter 15 °C kritisch (Elliott 1981); unteres Limit der Nahrungsaufnahme 5 °C (Arrignon 1998); obere kritische Temperatur 36 °C (Müller 1997)." }
+    },
+    "schleie": {
+      "name": "Schleie", "latein": "Tinca tinca", "scorebar": true, "aktivitaet": "daemmerung", "svg": "karpfen",
+      "temperatur": { "opt": [20, 26], "zero_lo": 8, "zero_hi": 32, "quelle": "lfu2007", "beleg": "Optimumsbereich 20–26 °C (Elliott 1981); hört ab 8 °C auf zu fressen (Heuschmann 1939); Störtemperatur ab 32 °C (Alabaster & Lloyd 1980)." }
+    },
+    "brachse": {
+      "name": "Brachse", "latein": "Abramis brama", "scorebar": true, "aktivitaet": "daemmerung", "svg": "karpfen",
+      "temperatur": { "opt": [8, 28], "zero_lo": 0, "zero_lo_heuristik": true, "zero_hi": 36, "quelle": "lfu2007", "beleg": "Optimumsbereich 8–28 °C, kritisch 28–36 °C (Elliott 1981); Vorzugstemperatur 23–26 °C (Müller 1997). Untere Grenze ohne Quelle: Abfall über 8 K (Heuristik)." }
+    },
+    "rotauge": {
+      "name": "Rotauge", "latein": "Rutilus rutilus", "scorebar": true, "aktivitaet": "tag", "svg": "weissfisch",
+      "temperatur": { "opt": [12, 25], "zero_lo": 0, "zero_hi": 28, "quelle": "lfu2007", "beleg": "Optimumsbereich 8–25 °C mit kritischem Bereich 0–12 °C (Elliott 1981), hier ab 12 °C voll gewertet; Störtemperatur ab 28 °C (EIFAC 1969); Vorzugstemperatur 20–25 °C." }
+    },
+    "aitel": {
+      "name": "Aitel (Döbel)", "latein": "Squalius cephalus", "scorebar": true, "aktivitaet": "tag", "svg": "weissfisch",
+      "temperatur": { "opt": [8, 25], "zero_lo": 0, "zero_lo_heuristik": true, "zero_hi": 27, "quelle": "lfu2007", "beleg": "Optimumsbereich 8–25 °C, ab 27 °C kritisch (Elliott 1981). Untere Grenze ohne Quelle: Abfall über 8 K (Heuristik)." }
+    },
+    "truesche": {
+      "name": "Trüsche (Rutte)", "latein": "Lota lota", "scorebar": true, "aktivitaet": "nacht", "svg": "truesche",
+      "temperatur": { "opt": [null, 18], "zero_lo": null, "zero_hi": 21, "quelle": "lfu2007", "beleg": "Nur Obergrenze belegt: finales Präferendum 18 °C (Shodjai 1980), Maximaltemperatur 21 °C (Müller 1997). Kälteseite ohne Quelle, daher dort kein Abzug." }
+    },
+    "aal": {
+      "name": "Aal", "latein": "Anguilla anguilla", "scorebar": true, "aktivitaet": "nacht", "svg": "aal",
+      "temperatur": null,
+      "temperatur_hinweis": "Abschnitt in der LfU-Studie vorhanden, aber noch nicht ausgewertet. Temperaturfaktor Gewicht 0 (offener Punkt)."
+    },
+    "wels": {
+      "name": "Wels", "latein": "Silurus glanis", "scorebar": true, "aktivitaet": "nacht", "svg": "wels",
+      "temperatur": null,
+      "temperatur_hinweis": "Keine Temperaturbereiche in der LfU-Studie. Temperaturfaktor Gewicht 0."
+    },
+    "rotfeder": { "name": "Rotfeder", "latein": "Scardinius erythrophthalmus", "scorebar": false },
+    "laube": { "name": "Laube", "latein": "Alburnus alburnus", "scorebar": false },
+    "karausche": { "name": "Karausche", "latein": "Carassius carassius", "scorebar": false },
+    "blicke": { "name": "Blicke", "latein": "Blicca bjoerkna", "scorebar": false },
+    "aesche": { "name": "Äsche", "latein": "Thymallus thymallus", "scorebar": false },
+    "nase": { "name": "Nase", "latein": "Chondrostoma nasus", "scorebar": false },
+    "barbe": { "name": "Barbe", "latein": "Barbus barbus", "scorebar": false },
+    "hasel": { "name": "Hasel", "latein": "Leuciscus leuciscus", "scorebar": false },
+    "gruendling": { "name": "Gründling", "latein": "Gobio gobio", "scorebar": false },
+    "kaulbarsch": { "name": "Kaulbarsch", "latein": "Gymnocephalus cernua", "scorebar": false },
+    "groppe": { "name": "Groppe", "latein": "Cottus gobio", "scorebar": false },
+    "elritze": { "name": "Elritze", "latein": "Phoxinus phoxinus", "scorebar": false },
+    "bartgrundel": { "name": "Bartgrundel", "latein": "Barbatula barbatula", "scorebar": false },
+    "stichling": { "name": "Dreistachliger Stichling", "latein": "Gasterosteus aculeatus", "scorebar": false }
+  }
+}

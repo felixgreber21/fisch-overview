@@ -1,0 +1,57 @@
+{
+  "_hinweis": "Quellen und Attribution. Wird im Footer und in meta.json verwendet. Lizenztexte immer bei der Quelle prüfen.",
+  "quellen": {
+    "vowis-bodensee": {
+      "name": "Land Vorarlberg, Wasserwirtschaft – Bodenseepegel Bregenz",
+      "kurz": "Pegel Bregenz",
+      "url": "https://vowis.vorarlberg.at/stationswrapper/bodensee",
+      "lizenz": "Daten: Land Vorarlberg. Rohdaten, nicht auf Plausibilität geprüft.",
+      "attribution": "Datenquelle: Land Vorarlberg – Wasserwirtschaft (Rohdaten)"
+    },
+    "vowis-abfluss": {
+      "name": "Land Vorarlberg, Wasserwirtschaft – Abflussstationen",
+      "kurz": "Pegel Lustenau",
+      "url": "https://vowis.vorarlberg.at/stationsInfo/tbl_Abflussstationen.aspx",
+      "lizenz": "Daten: Land Vorarlberg. Rohdaten, Mess- und Übertragungsfehler möglich.",
+      "attribution": "Datenquelle: Land Vorarlberg – Wasserwirtschaft (Rohdaten)"
+    },
+    "ages-badegewaesser": {
+      "name": "AGES – Badegewässer-Datenbank",
+      "kurz": "AGES",
+      "url": "https://www.ages.at/umwelt/wasser/badegewaesser-monitoring",
+      "lizenz": "AGES, öffentlich zugängliche Messwerte der Badegewässerüberwachung.",
+      "attribution": "Sichttiefe: AGES Badegewässer-Monitoring"
+    },
+    "open-meteo": {
+      "name": "Open-Meteo",
+      "kurz": "Wetter",
+      "url": "https://open-meteo.com/",
+      "lizenz": "CC BY 4.0 – nicht-kommerzielle Nutzung frei",
+      "attribution": "Wetterdaten: Open-Meteo.com (CC BY 4.0)"
+    },
+    "ibkf": {
+      "name": "Internationale Bevollmächtigtenkonferenz für die Bodenseefischerei (IBKF)",
+      "url": "https://ibkf.org/",
+      "lizenz": "Zitat mit Quellenangabe",
+      "attribution": "Bestand Bodensee: IBKF"
+    },
+    "igkb": {
+      "name": "Internationale Gewässerschutzkommission für den Bodensee (IGKB)",
+      "url": "https://www.igkb.org/",
+      "lizenz": "Verweis",
+      "attribution": "Fischereikarte Bodensee: IGKB"
+    },
+    "lfu-bayern": {
+      "name": "Bayerisches Landesamt für Umwelt (LfU) – Literaturstudie Gewässererwärmung (2007)",
+      "url": "https://www.nid.bayern.de/",
+      "lizenz": "Zitat mit Quellenangabe",
+      "attribution": "Temperaturbereiche der Fischarten: LfU Bayern (Reinartz 2007)"
+    },
+    "copernicus-lwq": {
+      "name": "Copernicus Land Monitoring Service – Lake Water Quality",
+      "url": "https://land.copernicus.eu/",
+      "lizenz": "Copernicus-Daten (frei, Attribution) – Phase 2, noch nicht genutzt",
+      "attribution": "Phase 2"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "_hinweis": "Köder-Empfehlungsregeln. 'wenn' = Bedingungen (alle müssen zutreffen, fehlende Bedingungen gelten immer), 'dann' = bevorzugte Eigenschaften. Jeder Treffer einer Eigenschaft gibt 'gewicht' Punkte. Evidenz: stark / schwach / Heuristik.",
+  "quellen": {
+    "gray-walleye": {
+      "titel": "Gray et al., Journal of Great Lakes Research: 'You can't just use gold: Elevated turbidity alters successful lure color for recreational Walleye fishing'",
+      "url": "https://repository.library.noaa.gov/view/noaa/37441",
+      "einschraenkung": "Andere Art (Walleye/Glasaugenbarsch), anderer Kontinent (Eriesee). App-Daten von Charterkapitänen: weiß in klarem, gelb in sedimentgetrübtem, schwarz in algengetrübtem Wasser. In kontrollierten Ausfahrten war im klaren Wasser keine Farbe überlegen. Hier nur als schwache Hypothese."
+    },
+    "ibkf-verteilung": {
+      "titel": "IBKF, 'Fische des Bodensees': jahreszeitliches Verteilungsmuster",
+      "url": "https://ibkf.org/fische-des-bodensees-2/",
+      "einschraenkung": "Beschreibt den Bodensee. Warme Jahreszeit: vorwiegend obere Schichten bis etwa 20 m, viele Arten ufernah; Herbst/Winter: größere Tiefen; Felchen, Seesaibling und Seeforelle im Sommer in kühleren Schichten. Übertragung auf andere Seen = Heuristik."
+    }
+  },
+  "klarheit_stufen": {
+    "klar": "klar",
+    "gruenlich": "grünlich (Algen)",
+    "braeunlich": "bräunlich (Sediment/Huminstoffe)",
+    "trueb": "trüb"
+  },
+  "farb_kategorien": {
+    "weiss": "weiß / hell / perlmutt",
+    "gelb": "gelb / gold / chartreuse",
+    "schwarz": "schwarz / sehr dunkel",
+    "natur": "natur / silber / barschdekor",
+    "rot": "rot / orange",
+    "gruen": "grün / olive"
+  },
+  "lauf_kategorien": {
+    "oberflaeche": "Oberfläche",
+    "flach": "flach (bis ca. 1 m)",
+    "mittel": "mittel (ca. 1–3 m)",
+    "tief": "tief (über 3 m)",
+    "grund": "am Grund"
+  },
+  "typen": ["Wobbler", "Gummifisch", "Spinner", "Blinker", "Jig", "Jerkbait", "Spinnerbait", "Oberflächenköder", "Fliege (trocken)", "Nymphe", "Streamer", "Naturköder", "Sonstiges"],
+  "regeln": [
+    {
+      "id": "farbe-klar",
+      "wenn": { "klarheit": ["klar"] },
+      "dann": { "farbe": ["weiss"] },
+      "gewicht": 1,
+      "evidenz": "schwach",
+      "quelle": "gray-walleye",
+      "begruendung": "Klares Wasser: weiße Köder in Walleye-Daten am erfolgreichsten. Schwache Hypothese – andere Art und anderer Kontinent; in kontrollierten Fahrten kein Farbunterschied."
+    },
+    {
+      "id": "farbe-sediment",
+      "wenn": { "klarheit": ["braeunlich", "trueb"] },
+      "dann": { "farbe": ["gelb"] },
+      "gewicht": 1.5,
+      "evidenz": "schwach",
+      "quelle": "gray-walleye",
+      "begruendung": "Sedimentgetrübtes Wasser: gelbe/goldene Köder in Walleye-Studie erfolgreicher. Schwache Hypothese – andere Art und anderer Kontinent."
+    },
+    {
+      "id": "farbe-algen",
+      "wenn": { "klarheit": ["gruenlich"] },
+      "dann": { "farbe": ["schwarz"] },
+      "gewicht": 1.5,
+      "evidenz": "schwach",
+      "quelle": "gray-walleye",
+      "begruendung": "Algengetrübtes, grünliches Wasser: schwarze Köder in Walleye-Studie erfolgreicher (Kontrast bei grün verschobenem Licht). Schwache Hypothese – andere Art und anderer Kontinent."
+    },
+    {
+      "id": "tiefe-kalt",
+      "wenn": { "monate": [10, 11, 12, 1, 2, 3] },
+      "dann": { "lauf": ["tief", "grund"] },
+      "gewicht": 1,
+      "evidenz": "Heuristik",
+      "quelle": "ibkf-verteilung",
+      "begruendung": "Herbst und Winter: Fische ziehen sich laut IBKF (Bodensee) in größere Tiefen zurück. Für andere Gewässer übertragen = Heuristik."
+    },
+    {
+      "id": "tiefe-warm",
+      "wenn": { "monate": [4, 5, 6, 7, 8, 9] },
+      "dann": { "lauf": ["flach", "mittel", "oberflaeche"] },
+      "gewicht": 0.75,
+      "evidenz": "Heuristik",
+      "quelle": "ibkf-verteilung",
+      "begruendung": "Frühjahr und Sommer: viele Arten laut IBKF ufernah und in den oberen Schichten. Für andere Gewässer übertragen = Heuristik."
+    },
+    {
+      "id": "tiefe-kaltwasserarten-sommer",
+      "wenn": { "monate": [6, 7, 8, 9], "arten": ["felchen", "seesaibling", "seeforelle"] },
+      "dann": { "lauf": ["tief"] },
+      "gewicht": 1,
+      "evidenz": "Heuristik",
+      "quelle": "ibkf-verteilung",
+      "begruendung": "Felchen, Seesaibling und Seeforelle bevorzugen im Sommer laut IBKF die kühleren Wasserschichten."
+    },
+    {
+      "id": "fuehrung-kalt",
+      "wenn": { "wassertemp_max": 8 },
+      "dann": { "lauf": ["grund", "tief"], "hinweis": "Langsam führen" },
+      "gewicht": 0.5,
+      "evidenz": "Heuristik",
+      "quelle": null,
+      "begruendung": "Kaltes Wasser (unter 8 °C): langsam und tief führen gilt als Anglerregel. Keine geprüfte Quelle."
+    },
+    {
+      "id": "typ-hecht",
+      "wenn": { "arten": ["hecht"] },
+      "dann": { "typ": ["Gummifisch", "Wobbler", "Jerkbait", "Spinnerbait", "Blinker"] },
+      "gewicht": 0.75,
+      "evidenz": "Heuristik",
+      "quelle": null,
+      "begruendung": "Übliche Kunstköder für Hecht (Anglerpraxis, keine Studie)."
+    },
+    {
+      "id": "typ-barsch",
+      "wenn": { "arten": ["flussbarsch"] },
+      "dann": { "typ": ["Gummifisch", "Spinner", "Jig", "Wobbler"] },
+      "gewicht": 0.75,
+      "evidenz": "Heuristik",
+      "quelle": null,
+      "begruendung": "Übliche Kunstköder für Barsch (Anglerpraxis, keine Studie)."
+    },
+    {
+      "id": "typ-zander",
+      "wenn": { "arten": ["zander"] },
+      "dann": { "typ": ["Gummifisch", "Jig", "Wobbler"], "lauf": ["grund"] },
+      "gewicht": 0.75,
+      "evidenz": "Heuristik",
+      "quelle": null,
+      "begruendung": "Zander werden oft grundnah mit Gummifisch/Jig befischt (Anglerpraxis, keine Studie)."
+    },
+    {
+      "id": "typ-salmoniden",
+      "wenn": { "arten": ["bachforelle", "regenbogenforelle", "bachsaibling", "seeforelle", "seesaibling"] },
+      "dann": { "typ": ["Spinner", "Blinker", "Wobbler", "Nymphe", "Streamer", "Fliege (trocken)"] },
+      "gewicht": 0.75,
+      "evidenz": "Heuristik",
+      "quelle": null,
+      "begruendung": "Übliche Köder für Forellen und Saiblinge (Anglerpraxis, keine Studie). Achtung: In manchen Revieren sind Methoden eingeschränkt – beim Bewirtschafter prüfen."
+    },
+    {
+      "id": "typ-friedfisch",
+      "wenn": { "arten": ["karpfen", "schleie", "brachse", "rotauge", "aitel"] },
+      "dann": { "typ": ["Naturköder"] },
+      "gewicht": 0.75,
+      "evidenz": "Heuristik",
+      "quelle": null,
+      "begruendung": "Friedfische werden überwiegend mit Naturködern befischt (Anglerpraxis, keine Studie)."
+    }
+  ],
+  "eigene_zuordnung": {
+    "gewicht": 2,
+    "evidenz": "eigene Angabe",
+    "begruendung": "Du hast diesen Köder selbst der Zielart zugeordnet."
+  }
+}

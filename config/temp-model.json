@@ -1,0 +1,39 @@
+{
+  "_hinweis": "Bewusst grobes Modell für Gewässer OHNE Messdaten. Siehe docs/MODELLE.md. Alle Zahlen sind änderbar; Tests in tests/tempmodel.test.mjs.",
+  "version": 1,
+  "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
+  "literatur": [
+    {
+      "kurz": "Livingstone, Lotter & Walker 1999",
+      "titel": "The decrease in summer surface water temperature with altitude in Swiss Alpine lakes: a comparison with air temperature lapse rates. Arctic, Antarctic, and Alpine Research 31(4)",
+      "url": "https://boris.unibe.ch/82638",
+      "aussage": "In 10 Schweizer Alpenseen (613–2339 m) folgte die sommerliche Oberflächentemperatur kurzfristig der regionalen Lufttemperatur und lag einige Grad über der Lufttemperatur auf Seehöhe."
+    },
+    {
+      "kurz": "Piccolroaz, Toffolon & Majone 2013 (air2water)",
+      "titel": "A simple lumped model to convert air temperature into surface water temperature in lakes. Hydrology and Earth System Sciences 17",
+      "url": "https://hess.copernicus.org/articles/17/3323/2013/",
+      "aussage": "Seeoberflächentemperatur lässt sich aus Lufttemperatur allein mit einem einfachen Speicher-Modell (4–8 Parameter) ableiten, braucht aber Kalibrierung an Messungen. Hier ohne Messungen nicht kalibrierbar, daher die gröbere EWMA-Variante."
+    }
+  ],
+  "parameter": {
+    "tau_tage": 10,
+    "tau_quelle": "Heuristik: kleiner See reagiert innerhalb von Tagen bis Wochen. Nicht kalibriert.",
+    "aufschlag_c": { "1": 0, "2": 0, "3": 0.5, "4": 1, "5": 1.5, "6": 2, "7": 2, "8": 2, "9": 1.5, "10": 1, "11": 0.5, "12": 0 },
+    "aufschlag_quelle": "Sommer +2 °C nach Livingstone et al. 1999 ('einige Grad wärmer als die Luft'), in Übergangsmonaten abgestuft (Heuristik), Winter 0.",
+    "min_c": 0,
+    "max_c": 26,
+    "spanne_c": { "sommer": 3, "sonst": 4 },
+    "spanne_quelle": "Grobe Annahme, da nicht gegen Messungen validiert. Wird durch eigene Thermometer-Messungen im Tagebuch überprüfbar.",
+    "vorlauf_tage_min": 21
+  },
+  "eis": {
+    "evidenz": "Heuristik",
+    "regel": "Eis wahrscheinlich, wenn die Summe der Frost-Gradtage (Tagesmittel unter 0 °C) der letzten 30 Tage ≥ 40 K·d ist UND das EWMA ≤ 0,5 °C liegt. Eis möglich, wenn EWMA ≤ 1,5 °C oder Frostsumme ≥ 15 K·d.",
+    "frostsumme_wahrscheinlich_kd": 40,
+    "frostsumme_moeglich_kd": 15,
+    "ewma_wahrscheinlich_c": 0.5,
+    "ewma_moeglich_c": 1.5,
+    "quelle": "Keine kalibrierte Quelle. Bewusst vorsichtig: Im Zweifel 'Eis möglich' mit Warnung. Livingstone et al. 1999 nennen den Zeitpunkt der Eisbedeckung als wichtigen Klimafaktor in Alpenseen."
+  }
+}

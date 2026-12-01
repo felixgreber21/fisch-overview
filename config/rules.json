@@ -1,0 +1,40 @@
+{
+  "_hinweis": "PHASE 2 – Datenmodell. Nur Einträge aus amtlichen Quellen (RIS, Bodenseefischereiverordnung, IBKF-Beschluss/-Einzelanordnung, schriftliche Angabe des Bewirtschafters). Abgelaufenes 'gueltig_bis' erzeugt in der App eine Warnung. Für Gewässer in anderen Bundesländern das dortige Recht verwenden. Keine Rechtsberatung.",
+  "typen": ["schonzeit", "mindestmass", "fangverbot", "fanglimit", "methode"],
+  "regeln": [
+    {
+      "id": "bodensee-felchen-schonung-2024",
+      "gewaesser": "bodensee-bregenz",
+      "art": "felchen",
+      "typ": "fangverbot",
+      "text": "Felchenschonung (seit 2024). Ab 01.01.2027 gelten neue, eingeschränkte Regeln.",
+      "gueltig_ab": "2024-01-01",
+      "gueltig_ab_hinweis": "Die Quelle sagt nur 'seit 2024'. Der genaue Beginn ist nicht verifiziert.",
+      "gueltig_bis": "2026-12-31",
+      "quelle_typ": "IBKF",
+      "quelle": "IBKF, Medienmitteilung vom 18.06.2026",
+      "quelle_url": "https://ibkf.org/wp-content/uploads/2026/06/PM_IBKF-2026.pdf",
+      "geprueft_am": "2026-12-01"
+    },
+    {
+      "id": "bodensee-felchen-angel-2027",
+      "gewaesser": "bodensee-bregenz",
+      "art": "felchen",
+      "typ": "fanglimit",
+      "text": "Angelfischerei auf Felchen vom 01.05. bis 31.08. freigegeben, Tagesfanglimit 3 Felchen. Außerhalb dieses Zeitraums kein Felchenfang mit der Angel.",
+      "saison": { "von": "05-01", "bis": "08-31" },
+      "tageslimit": 3,
+      "gueltig_ab": "2027-01-01",
+      "gueltig_bis": null,
+      "gueltig_bis_hinweis": "Evaluierung bis zur IBKF 2028; danach Neubeschluss.",
+      "quelle_typ": "IBKF",
+      "quelle": "IBKF, Medienmitteilung vom 18.06.2026, 'Hintergrundinformationen zur Felchenfischerei ab 1. Januar 2027'",
+      "quelle_url": "https://ibkf.org/wp-content/uploads/2026/06/PM_IBKF-2026.pdf",
+      "geprueft_am": "2026-12-01"
+    }
+  ],
+  "methoden_platzhalter": {
+    "_hinweis": "Methodenbeschränkungen je Gewässer (z. B. Widerhaken, Kunstköder, Lebendköder). Noch keine amtlich geprüften Einträge. Die Angabe 'kein Widerhaken' für das Gebiet Lech Zürs stammt nur vom Tourismusverband und steht deshalb im Hinweistext des Gewässers, nicht hier.",
+    "eintraege": []
+  }
+}
