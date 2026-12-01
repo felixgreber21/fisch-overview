@@ -1,0 +1,48 @@
+{
+ "generatedAt": 1796138022694,
+ "example": true,
+ "waters": [
+  {
+   "id": "bodensee-bregenz",
+   "name": "Bodensee (Obersee, Bregenz)",
+   "kurzname": "Bodensee",
+   "typ": "See",
+   "file": "waters/bodensee-bregenz.json"
+  },
+  {
+   "id": "spullersee",
+   "name": "Spullersee",
+   "kurzname": "Spullersee",
+   "typ": "Stausee",
+   "file": "waters/spullersee.json"
+  },
+  {
+   "id": "formarinsee",
+   "name": "Formarinsee",
+   "kurzname": "Formarinsee",
+   "typ": "See",
+   "file": "waters/formarinsee.json"
+  },
+  {
+   "id": "seewaldsee",
+   "name": "Seewaldsee (Fontanella)",
+   "kurzname": "Seewaldsee",
+   "typ": "See",
+   "file": "waters/seewaldsee.json"
+  },
+  {
+   "id": "koblacher-kanal",
+   "name": "Koblacher Kanal",
+   "kurzname": "Koblacher Kanal",
+   "typ": "Kanal",
+   "file": "waters/koblacher-kanal.json"
+  },
+  {
+   "id": "sihlsee",
+   "name": "Sihlsee (Einsiedeln, Schweiz)",
+   "kurzname": "Sihlsee",
+   "typ": "Stausee",
+   "file": "waters/sihlsee.json"
+  }
+ ]
+}
