@@ -1,0 +1,16 @@
+{
+  "name": "fisch-app-vorarlberg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installierbare Web-App (PWA) für Angler in Vorarlberg – statisch, ohne Backend.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "node --test tests/",
+    "dev": "node scripts/dev-server.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}

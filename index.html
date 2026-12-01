@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fischbuch Vorarlberg</title>
+  <meta name="description" content="Angel-Lage für Gewässer in Vorarlberg: Wasserstand, Wassertemperatur, Fangchancen, eigene Köder und Tagebuch. Nicht-kommerzielles Hobbyprojekt.">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fischbuch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="top">
+    <h1>Fischbuch <span>Vorarlberg</span></h1>
+    <a class="btn icon-btn btn-ghost" href="#/quellen" aria-label="Quellen und Methodik"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="loading" role="status"><div class="spinner"></div>Lade …</div>
+    <noscript><p>Diese App braucht JavaScript.</p></noscript>
+  </main>
+  <nav class="tabbar" aria-label="Hauptnavigation">
+    <a href="#/lage" data-tab="lage"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M12 3v7m-3-3 3 3 3-3"/></svg>Lage</a>
+    <a href="#/koeder" data-tab="koeder"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c3-5 9-6 13-3l3-2v10l-3-2c-4 3-10 2-13-3Z"/><circle cx="8" cy="11" r="1"/><path d="M12 16v3m-1.5-1h3"/></svg>Köder</a>
+    <a href="#/tagebuch" data-tab="tagebuch"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V4Z"/><path d="M20 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5V4Z"/></svg>Tagebuch</a>
+    <a href="#/info" data-tab="info"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Einstellungen</a>
+  </nav>
+  <dialog id="dlg" aria-label="Dialog"></dialog>
+</body>
+</html>
