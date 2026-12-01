@@ -1,0 +1,29 @@
+{
+ "id": "bodensee-bregenz",
+ "entries": [
+  {
+   "t": 1796135100000,
+   "level_cm": 276,
+   "flow_m3s": null,
+   "temp_c": null
+  },
+  {
+   "t": 1796135700000,
+   "level_cm": 276,
+   "flow_m3s": null,
+   "temp_c": 8.6
+  },
+  {
+   "t": 1796137200000,
+   "level_cm": 277,
+   "flow_m3s": null,
+   "temp_c": 11.4
+  },
+  {
+   "t": 1796137500000,
+   "level_cm": 276,
+   "flow_m3s": null,
+   "temp_c": 8.6
+  }
+ ]
+}
