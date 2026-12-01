@@ -1,0 +1,330 @@
+{
+ "VERSION": "122823",
+ "BUNDESLAENDER": [
+  {
+   "BUNDESLAND": "Vorarlberg",
+   "BADEGEWAESSER": [
+    {
+     "BADEGEWAESSERID": "AT3420000300030040",
+     "BADEGEWAESSERNAME": "Bodensee, Seecamping Bregenz",
+     "BEZIRK": "Bregenz",
+     "GEMEINDE": "Bregenz",
+     "LONGITUDE": "9.713459",
+     "LATITUDE": "47.5069",
+     "ANSPRECHSTELLE": "Bezirkshauptmannschaft Bregenz",
+     "STRASSE_NUMMER": "Seestraße 1",
+     "PLZ_ORT": "6900 - Bregenz",
+     "TELEFON": "+43 5574 8368230",
+     "EMAIL": "0",
+     "TGESPERRT": "0",
+     "ENTEROKOKKEN_EINHEIT": "KBE/100ml",
+     "E_COLI_EINHEIT": "KBE/100ml",
+     "WASSERTEMPERATUR_EINHEIT": "°C",
+     "SICHTTIEFE_EINHEIT": "m",
+     "SPERRGRUND": "",
+     "WASSERQUALITAET_JAHR_HEUER": "",
+     "QUALITAET_2026": "",
+     "WASSERQUALITAET_JAHR_VORIGES": "A",
+     "QUALITAET_2025": "A",
+     "WASSERQUALITAET_JAHR_VOR_VORIGES": "A",
+     "QUALITAET_2024": "A",
+     "WASSERQUALITAET_JAHR_VOR_VOR_VORIGES": "A",
+     "QUALITAET_2023": "A",
+     "QUALITAET_2022": "A",
+     "MESSWERTE": [
+      {
+       "D": "24.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 23.8,
+       "S": 1.5,
+       "A": 1
+      },
+      {
+       "D": "10.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 26.5,
+       "S": 1.5,
+       "A": 1
+      },
+      {
+       "D": "20.07.2026",
+       "O_E": null,
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 24.6,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "30.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 25,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "08.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 21.3,
+       "S": 2,
+       "A": 1
+      }
+     ]
+    },
+    {
+     "BADEGEWAESSERID": "AT3420000300030050",
+     "BADEGEWAESSERNAME": "Bodensee, Strandbad Bregenz",
+     "BEZIRK": "Bregenz",
+     "GEMEINDE": "Bregenz",
+     "LONGITUDE": "9.73427",
+     "LATITUDE": "47.506599",
+     "ANSPRECHSTELLE": "Bezirkshauptmannschaft Bregenz",
+     "STRASSE_NUMMER": "Seestraße 1",
+     "PLZ_ORT": "6900 - Bregenz",
+     "TELEFON": "+43 5574 8368230",
+     "EMAIL": "0",
+     "TGESPERRT": "0",
+     "ENTEROKOKKEN_EINHEIT": "KBE/100ml",
+     "E_COLI_EINHEIT": "KBE/100ml",
+     "WASSERTEMPERATUR_EINHEIT": "°C",
+     "SICHTTIEFE_EINHEIT": "m",
+     "SPERRGRUND": "",
+     "WASSERQUALITAET_JAHR_HEUER": "",
+     "QUALITAET_2026": "",
+     "WASSERQUALITAET_JAHR_VORIGES": "A",
+     "QUALITAET_2025": "A",
+     "WASSERQUALITAET_JAHR_VOR_VORIGES": "A",
+     "QUALITAET_2024": "A",
+     "WASSERQUALITAET_JAHR_VOR_VOR_VORIGES": "A",
+     "QUALITAET_2023": "A",
+     "QUALITAET_2022": "A",
+     "MESSWERTE": [
+      {
+       "D": "24.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 23.4,
+       "S": 3.6,
+       "A": 1
+      },
+      {
+       "D": "10.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 26,
+       "S": 3.3,
+       "A": 1
+      },
+      {
+       "D": "20.07.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": null,
+       "E_C": 77,
+       "W": 23.9,
+       "S": 4,
+       "A": 1
+      },
+      {
+       "D": "30.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 24.5,
+       "S": 3.5,
+       "A": 1
+      },
+      {
+       "D": "08.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 21.3,
+       "S": 4.4,
+       "A": 1
+      }
+     ]
+    },
+    {
+     "BADEGEWAESSERID": "AT3420000300030080",
+     "BADEGEWAESSERNAME": "Bodensee, Wocherhafen Bregenz",
+     "BEZIRK": "Bregenz",
+     "GEMEINDE": "Bregenz",
+     "LONGITUDE": "9.701299",
+     "LATITUDE": "47.505901",
+     "ANSPRECHSTELLE": "Bezirkshauptmannschaft Bregenz",
+     "STRASSE_NUMMER": "Seestraße 1",
+     "PLZ_ORT": "6900 - Bregenz",
+     "TELEFON": "+43 5574 8368230",
+     "EMAIL": "0",
+     "TGESPERRT": "0",
+     "ENTEROKOKKEN_EINHEIT": "KBE/100ml",
+     "E_COLI_EINHEIT": "KBE/100ml",
+     "WASSERTEMPERATUR_EINHEIT": "°C",
+     "SICHTTIEFE_EINHEIT": "m",
+     "SPERRGRUND": "",
+     "WASSERQUALITAET_JAHR_HEUER": "",
+     "QUALITAET_2026": "",
+     "WASSERQUALITAET_JAHR_VORIGES": "A",
+     "QUALITAET_2025": "A",
+     "WASSERQUALITAET_JAHR_VOR_VORIGES": "A",
+     "QUALITAET_2024": "A",
+     "WASSERQUALITAET_JAHR_VOR_VOR_VORIGES": "A",
+     "QUALITAET_2023": "A",
+     "QUALITAET_2022": "A",
+     "MESSWERTE": [
+      {
+       "D": "24.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 23,
+       "S": 1.5,
+       "A": 1
+      },
+      {
+       "D": "10.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 25.9,
+       "S": 1.5,
+       "A": 1
+      },
+      {
+       "D": "20.07.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 23.9,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "30.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 24.6,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "08.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 21.3,
+       "S": 2,
+       "A": 1
+      }
+     ]
+    },
+    {
+     "BADEGEWAESSERID": "AT3420000300030090",
+     "BADEGEWAESSERNAME": "Bodensee, Sporthafen Bregenz",
+     "BEZIRK": "Bregenz",
+     "GEMEINDE": "Bregenz",
+     "LONGITUDE": "9.724309",
+     "LATITUDE": "47.506698",
+     "ANSPRECHSTELLE": "Bezirkshauptmannschaft Bregenz",
+     "STRASSE_NUMMER": "Seestraße 1",
+     "PLZ_ORT": "6900 - Bregenz",
+     "TELEFON": "+43 5574 8368230",
+     "EMAIL": "0",
+     "TGESPERRT": "0",
+     "ENTEROKOKKEN_EINHEIT": "KBE/100ml",
+     "E_COLI_EINHEIT": "KBE/100ml",
+     "WASSERTEMPERATUR_EINHEIT": "°C",
+     "SICHTTIEFE_EINHEIT": "m",
+     "SPERRGRUND": "",
+     "WASSERQUALITAET_JAHR_HEUER": "",
+     "QUALITAET_2026": "",
+     "WASSERQUALITAET_JAHR_VORIGES": "A",
+     "QUALITAET_2025": "A",
+     "WASSERQUALITAET_JAHR_VOR_VORIGES": "A",
+     "QUALITAET_2024": "A",
+     "WASSERQUALITAET_JAHR_VOR_VOR_VORIGES": "A",
+     "QUALITAET_2023": "A",
+     "QUALITAET_2022": "A",
+     "MESSWERTE": [
+      {
+       "D": "24.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 23.5,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "10.08.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 26.3,
+       "S": 1.5,
+       "A": 1
+      },
+      {
+       "D": "20.07.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 23.9,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "30.06.2026",
+       "O_E": "<N",
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 24.4,
+       "S": 2,
+       "A": 1
+      },
+      {
+       "D": "08.06.2026",
+       "O_E": null,
+       "E": 15,
+       "O_EC": "<N",
+       "E_C": 15,
+       "W": 21.3,
+       "S": 2,
+       "A": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
