@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseVowisBodensee, parseVowisAbflussTable, parseAges, parseOpenMeteo, checkLakeTempPlausibility, checkLakeLevel } from './lib/parsers.mjs';
 import { dailyMeans, estimateWaterTemp } from '../src/lib/tempmodel.js';
+import { waterColor } from './lib/satellite.mjs';
 import { localDate } from '../src/lib/time.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,6 +76,8 @@ function filterDaily(d, todayYmd) {
 async function main() {
   const watersCfg = await readJson(join(ROOT, 'config/waters.json'));
   const tempModel = await readJson(join(ROOT, 'config/temp-model.json'));
+  const satCfg = await readJson(join(ROOT, 'config/satellite.json'));
+  let satOk = 0, satFail = 0, satMsg = null;
   if (!watersCfg?.waters || !tempModel?.parameter) throw new Error('Konfiguration unvollständig (config/waters.json, config/temp-model.json)');
   const prevMeta = await readJson(join(DATA, 'meta.json'), {});
   const waters = watersCfg.waters.filter((w) => w.status === 'aktiv');
@@ -207,7 +210,20 @@ async function main() {
         out.clarity = fallback(prev.clarity, String(e.message || e)) || { kind: 'keine', value: null, status: 'error', source: 'ages-badegewaesser', note: String(e.message || e) };
       }
     }
-    if (!out.clarity) out.clarity = { kind: 'keine', value: null, status: 'none', note: 'Keine amtliche Quelle. Manuelle Eingabe möglich.' };
+    if (!out.clarity) out.clarity = { kind: 'keine', value: null, status: 'none', note: 'Keine amtliche Quelle.' };
+
+    // --- Wasserfarbe aus Sentinel-2 ---
+    out.satellite = null;
+    if (w.satellit && satCfg) {
+      try {
+        const r = await waterColor(w.satellit.lat, w.satellit.lon, satCfg, prev.satellite?.scene ? prev.satellite : null);
+        out.satellite = { ...r, source: 'sentinel-2', status: r.stufe ? 'ok' : 'none' };
+        satOk++;
+      } catch (e) {
+        satFail++; satMsg = String(e.message || e);
+        out.satellite = prev.satellite ? { ...prev.satellite, status: 'stale', note: `Abruf fehlgeschlagen (${satMsg}).` } : { stufe: null, status: 'error', note: satMsg };
+      }
+    }
 
     // --- Schätzung, wenn keine gemessene Wassertemperatur vorgesehen ist ---
     if (!out.waterTemp) {
@@ -240,6 +256,7 @@ async function main() {
     index.push({ id: w.id, name: w.name, kurzname: w.kurzname, typ: w.typ, file: `waters/${w.id}.json` });
   }
   sourceStatus['open-meteo'] = { status: omFail === 0 ? 'ok' : omOk > 0 ? 'teilweise' : 'error', lastAttempt: now, message: omMsg };
+  if (satOk + satFail > 0) sourceStatus['sentinel-2'] = { status: satFail === 0 ? 'ok' : satOk > 0 ? 'teilweise' : 'error', lastAttempt: now, message: satMsg };
 
   // lastSuccess fortschreiben
   for (const [id, s] of Object.entries(sourceStatus)) {
