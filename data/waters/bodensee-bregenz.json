@@ -1,25 +1,21 @@
 {
  "id": "bodensee-bregenz",
  "name": "Bodensee (Obersee, Bregenz)",
- "generatedAt": 1796141929068,
+ "generatedAt": 1796170783903,
  "example": false,
  "exampleNote": null,
  "level": {
   "value": 276,
   "unit": "cm",
-  "time": 1796141100000,
+  "time": 1796169900000,
   "source": "vowis-bodensee",
   "status": "ok",
   "plausible": true,
   "note": null,
   "ref": "über Pegelnullpunkt 392,14 m ü. A. (Pegel Bregenz)",
-  "trend24": -1,
+  "trend24": 0,
   "trendBasis": "aktueller Wert minus Tagesmittel gestern",
   "daily": [
-   {
-    "date": "2026-11-01",
-    "value": 256
-   },
    {
     "date": "2026-11-02",
     "value": 255
@@ -135,11 +131,15 @@
    {
     "date": "2026-11-30",
     "value": 277
+   },
+   {
+    "date": "2026-12-01",
+    "value": 276
    }
   ],
   "lastDaily": {
-   "date": "2026-11-30",
-   "value": 277
+   "date": "2026-12-01",
+   "value": 276
   }
  },
  "flow": null,
@@ -151,13 +151,13 @@
   "source": "vowis-bodensee",
   "status": "ok",
   "plausible": true,
-  "note": "Aktueller Wert 11 °C verworfen – Unplausibel: weicht um 2 K vom Wert in 2,5 m (9 °C) ab (im Winter ist der See durchmischt). Angezeigt: Tagesmittel vom 30.11.2026.",
+  "note": "Aktueller Wert 10,5 °C verworfen – Unplausibel: weicht um 1,7 K vom Wert in 2,5 m (8,8 °C) ab (im Winter ist der See durchmischt). Angezeigt: Tagesmittel vom 30.11.2026.",
   "rejected": {
-   "value": 11,
-   "time": 1796141100000
+   "value": 10.5,
+   "time": 1796169900000
   },
   "deep": {
-   "value": 9,
+   "value": 8.8,
    "depth": "2,5 m"
   },
   "daily": [
@@ -295,7 +295,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796141929068,
   "elevation": 395,
   "modelElevation": 395,
@@ -2562,7 +2562,8 @@
     5.1,
     7.2
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (fetch failed)."
  },
  "airDaily": [
   {
