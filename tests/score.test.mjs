@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tempFactor, daylightFactor, weatherFactor, levelFactor, moonFactor, scoreDay, bestWindows, scoreWord, dayBlockers } from '../src/lib/score.js';
+import { tempFactor, daylightFactor, weatherFactor, levelFactor, moonFactor, scoreDay, generalDay, bestWindows, scoreWord, dayBlockers } from '../src/lib/score.js';
 import { sunTimes } from '../src/lib/astro.js';
 import { rulesFor, inSeason, expiredRules } from '../src/lib/rules.js';
 import { recommendLures, ruleApplies } from '../src/lib/lures.js';
@@ -57,9 +57,11 @@ test('Tageszeit: Dämmerung = 1, Nachtfisch nachts höher als Tagfisch', () => {
 });
 
 test('Wetter-, Pegel- und Mondfaktor', () => {
-  assert.equal(weatherFactor(-2), 1);
-  assert.equal(weatherFactor(0.2), 0.85);
-  assert.equal(weatherFactor(6), 0.3);
+  assert.equal(weatherFactor(-2), 1); // fallend
+  assert.equal(weatherFactor(0.2), 0.75); // stabil
+  assert.equal(weatherFactor(2), 0.5); // steigend
+  assert.equal(weatherFactor(6), 0.4); // Front
+  assert.equal(weatherFactor(-6), 0.6);
   assert.equal(weatherFactor(null), null);
   assert.equal(levelFactor({ typ: 'Kanal', flow: 10, flowMq: 2 }), 0.3);
   assert.equal(levelFactor({ typ: 'See', levelTrend24cm: 1 }), 0.85);
@@ -111,6 +113,30 @@ test('Prognosetage: gemessene Temperatur wird fortgeschrieben und zählt halb', 
   assert.equal(t.w, species.faktoren.temperatur.gewicht / 2);
   const heute = scoreDay({ ...ctx, data: fakeData({ ymd: '2026-07-01' }) }, 'hecht', '2026-07-01');
   assert.equal(heute.stunden[12].faktoren[0].w, species.faktoren.temperatur.gewicht);
+});
+
+test('Allgemeine Fangchance: Mittel der 3 besten Arten, gesperrte Arten ausgenommen', () => {
+  const water = waters.find((w) => w.id === 'bodensee-bregenz');
+  const ctx = { water, data: fakeData(), species, rules, today: '2026-07-01' };
+  const arten = ['hecht', 'zander', 'flussbarsch', 'felchen', 'bachforelle'];
+  const g = generalDay(ctx, arten, '2026-07-01');
+  assert.equal(g.gesperrt, null);
+  assert.equal(g.stunden.length, 24);
+  const h = g.stunden[12];
+  assert.equal(h.top.length, 3);
+  const einzel = arten.map((a) => scoreDay(ctx, a, '2026-07-01')).filter((r) => !r.gesperrt).map((r) => r.stunden[12].score).sort((a, b) => b - a);
+  assert.equal(h.score, Math.round((einzel[0] + einzel[1] + einzel[2]) / 3));
+  assert.ok(g.gesperrteArten.some((x) => x.name === 'Felchen')); // Fangverbot 2026
+  // Ohne Arten: allgemeines Profil
+  const leer = generalDay(ctx, [], '2026-07-01');
+  assert.equal(leer.gesperrt, null);
+  assert.ok(leer.stunden[12].ohneTemperatur);
+  // Eis sperrt alles
+  const eis = generalDay({ ...ctx, data: { ...fakeData(), ice: { stufe: 'moeglich', text: 'x' } } }, arten, '2026-07-01');
+  assert.match(eis.gesperrt, /Eis nicht betreten/);
+  // Satellit sieht Eis (aktuelle Aufnahme) → ebenfalls gesperrt
+  const sat = dayBlockers(water, { satellite: { stufe: 'eis', time: Date.now() - 86400000 } });
+  assert.equal(sat[0].typ, 'eis');
 });
 
 test('Sicherheitswarnungen statt Score: Gewitter, Eis, Hochwasser', () => {
