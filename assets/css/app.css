@@ -200,6 +200,9 @@ svg.i-sm { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
 .tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; line-height: 1.5; width: fit-content; }
 .tag-est { color: var(--est); }
 .tag-meas { color: var(--green); }
+.tag-sat { color: var(--blue); }
+.swatch { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--glass-line); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); vertical-align: -3px; flex: none; }
+.tile-color { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
 
 /* Anmerkungen – ruhig, keine Alarmanlage */
 .notes { list-style: none; margin: 4px 0 14px; padding: 0 4px; display: grid; gap: 6px; }
