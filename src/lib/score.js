@@ -38,15 +38,21 @@ export function daylightFactor(ms, sun, aktivitaet = 'daemmerung') {
   return day ? table.day : table.night;
 }
 
-/** Wetter-/Luftdruckfaktor (Heuristik): dp = Druckänderung über 6 h in hPa. */
-export function weatherFactor(dp) {
+/**
+ * Luftdruckfaktor (schwach belegt): dp = Druckänderung über 6 h in hPa.
+ * Fallend günstig, stabil neutral, steigend ungünstig, Frontdurchgang (≥ 4 hPa/6 h) ungünstig.
+ */
+export function pressureFactor(dp) {
   if (dp == null || Number.isNaN(dp)) return null;
-  const a = Math.abs(dp);
-  if (a >= 4) return 0.3;
-  if (dp <= -1 && dp > -4) return 1; // langsam fallend
-  if (a < 1) return 0.85; // stabil
-  return 0.65; // langsam steigend
+  if (dp <= -4) return 0.6; // sehr schnell fallend (Front)
+  if (dp <= -1) return 1; // fallend
+  if (dp < 1) return 0.75; // stabil
+  if (dp < 4) return 0.5; // steigend
+  return 0.4; // sehr schnell steigend
 }
+export const pressureWord = (dp) => (dp == null ? '–' : dp <= -4 ? 'stark fallend' : dp <= -1 ? 'fallend' : dp < 1 ? 'stabil' : dp < 4 ? 'steigend' : 'stark steigend');
+/** @deprecated alter Name */
+export const weatherFactor = pressureFactor;
 
 /** Pegel-/Trübungsfaktor (Heuristik). */
 export function levelFactor({ typ, levelTrend24cm, flow, flowMq, flowTrend24pct, klarheit }) {
@@ -99,6 +105,10 @@ export function dayBlockers(water, data) {
     const t = data.ice.text || '';
     out.push({ typ: 'eis', text: /Eis nicht betreten/.test(t) ? t : `Eis nicht betreten! ${t}`.trim() });
   }
+  const sat = data?.satellite;
+  if (sat?.stufe === 'eis' && sat.time && Date.now() - sat.time < 14 * 86400000 && !out.some((o) => o.typ === 'eis')) {
+    out.push({ typ: 'eis', text: `Satellit zeigt Eis oder Schnee auf dem See (Aufnahme ${new Date(sat.time).toLocaleDateString('de-AT')}). Eis nicht betreten.` });
+  }
   const g = water.grenzwerte || {};
   const lvl = data?.level?.value;
   if (g.hochwasser_pegel_cm && lvl != null && lvl >= g.hochwasser_pegel_cm) {
@@ -117,7 +127,7 @@ export function dayBlockers(water, data) {
  */
 export function scoreDay(ctx, artId, ymd) {
   const { water, data, species, rules } = ctx;
-  const art = species.arten[artId];
+  const art = species.arten[artId] || (artId === 'allgemein' ? species.allgemein?.fallback : null);
   const F = species.faktoren;
   const res = { art: artId, name: art?.name || artId, ymd, gesperrt: null, warnungen: [], stunden: [], fenster: [], hinweise: [] };
   if (!art || !art.scorebar) { res.gesperrt = 'Für diese Art ist keine Fangchance hinterlegt.'; return res; }
@@ -159,7 +169,7 @@ export function scoreDay(ctx, artId, ymd) {
     const faktoren = [
       { key: 'temperatur', f: tF, w: tWeight, info: wt.wert == null ? 'keine Wassertemperatur' : `${String(wt.wert).replace('.', ',')} °C (${wt.art})` },
       { key: 'tageszeit', f: daylightFactor(ms, sun, art.aktivitaet), w: F.tageszeit.gewicht },
-      { key: 'wetter', f: weatherFactor(dp), w: F.wetter.gewicht, info: dp == null ? null : `Δp 6 h: ${dp > 0 ? '+' : ''}${dp.toFixed(1).replace('.', ',')} hPa` },
+      { key: 'luftdruck', f: pressureFactor(dp), w: F.luftdruck.gewicht, info: dp == null ? null : `${pressureWord(dp)} (${dp > 0 ? '+' : ''}${dp.toFixed(1).replace('.', ',')} hPa in 6 h)` },
       { key: 'pegel', f: lvlF, w: F.pegel.gewicht },
       { key: 'mond', f: moonFactor(moon.phase), w: F.mond.gewicht },
     ].map((x) => ({ ...x, label: F[x.key].label, evidenz: F[x.key].evidenz, w: x.f == null ? 0 : x.w }));
@@ -170,6 +180,42 @@ export function scoreDay(ctx, artId, ymd) {
   res.ohneTemperatur = tF == null;
   res.temperaturHinweis = tF == null ? (art.temperatur_hinweis || (wt.wert == null ? 'Keine Wassertemperatur verfügbar.' : '')) : null;
   res.fenster = bestWindows(res.stunden, ctx.now);
+  return res;
+}
+
+/**
+ * Allgemeine Fangchance je Stunde: Mittel der besten `top_n` Arten (ohne gesperrte Arten).
+ * arten: Liste der Art-IDs des Gewässers; leer → Profil „Fische allgemein“.
+ */
+export function generalDay(ctx, arten, ymd) {
+  const n = ctx.species.allgemein?.top_n ?? 3;
+  const ids = arten.length ? arten : ['allgemein'];
+  const per = ids.map((a) => scoreDay(ctx, a, ymd));
+  const offen = per.filter((r) => !r.gesperrt);
+  const res = { name: 'Fangchance allgemein', ymd, gesperrt: null, warnungen: [], stunden: [], fenster: [], hinweise: [], arten: ids, gesperrteArten: per.filter((r) => r.gesperrt).map((r) => ({ name: r.name, grund: r.gesperrt })) };
+  if (!offen.length) {
+    const blocked = per.find((r) => r.warnungen?.length) || per[0];
+    res.gesperrt = blocked?.gesperrt || 'Kein Score.';
+    res.warnungen = blocked?.warnungen || [];
+    return res;
+  }
+  const len = offen[0].stunden.length;
+  for (let i = 0; i < len; i++) {
+    const t = offen[0].stunden[i].t;
+    const warn = offen.find((r) => r.stunden[i]?.score == null && r.stunden[i]?.warnung)?.stunden[i].warnung;
+    const ranked = offen.map((r) => ({ name: r.name, h: r.stunden[i] })).filter((x) => x.h?.score != null).sort((a, b) => b.h.score - a.h.score);
+    if (!ranked.length) { res.stunden.push({ t, score: null, warnung: warn || 'kein Wert' }); continue; }
+    const top = ranked.slice(0, n);
+    res.stunden.push({
+      t,
+      score: Math.round(top.reduce((s, x) => s + x.h.score, 0) / top.length),
+      top: top.map((x) => ({ name: x.name, score: x.h.score })),
+      faktoren: top[0].h.faktoren,
+      ohneTemperatur: top.every((x) => x.h.ohneTemperatur),
+    });
+  }
+  res.fenster = bestWindows(res.stunden, ctx.now);
+  res.hinweise = offen.flatMap((r) => r.hinweise);
   return res;
 }
 
