@@ -10,6 +10,9 @@ Entscheidungen, die ich ohne Rückfrage getroffen habe (Stand 01.12.2026). Jede 
 | 2b | **Prognosetage: gemessene Wassertemperatur wird fortgeschrieben** und zählt im Score nur halb | Für die Zukunft gibt es keine Messung; eine Annahme soll den Score nicht dominieren | `src/lib/score.js` |
 | 2c | **Bodensee im Winter (Nov–März): 0,5 m und 2,5 m dürfen höchstens 1,5 K auseinanderliegen** | Der See ist dann durchmischt; der Sensor in 0,5 m driftete am 01.12.2026 von 13,8 auf 11,4 °C bei 9 °C in 2,5 m | `scripts/lib/parsers.mjs` |
 | 2d | **Design: hell, Glas auf Aquarellpapier, Systemschrift (wie iOS), wenig Text**; Warnungen als ruhige Anmerkungen; Quellen, Methodik und Gewässer-Details auf eigenen Seiten | Wunsch nach „Apple-Stil, keep it simple“ | `assets/css/app.css`, `src/views/` |
+| 2e | **Fangchance allgemein = Mittel der 3 besten Arten** (keine Fischauswahl mehr) | Wunsch nach einer einfachen, allgemeinen Zahl; das Mittel aus 3 statt nur der besten Art dämpft Ausreißer | `config/species.json` → `allgemein` |
+| 2f | **Wasserfarbe aus Sentinel-2 statt Handeingabe**; Schwellen als Heuristik | Wunsch „Wasserfarbe vom Satelliten“. Copernicus-LWQ bräuchte ein Konto/Token; Sentinel-2 auf AWS ist ohne Konto abrufbar | `config/satellite.json` |
+| 2g | **Luftdruck mit Gewicht 0,15, Label „schwach“** | Wunsch des Nutzers; Studienlage widersprüchlich (siehe MODELLE.md) | `config/species.json` → `luftdruck` |
 | 3 | **Node „lts/*“ im Workflow** statt Node 20 | Node 20 ist seit April 2026 End-of-Life. Der Code läuft ab Node 20 (`engines`). Lokal getestet mit Node 26.14. | `.github/workflows/update.yml` |
 | 4 | **Bodensee-Koordinaten = AGES-Badestelle Strandbad Bregenz** | Der Pegel ist nur in Gauß-Krüger angegeben; die AGES-Stelle liegt in der Nähe und ist amtlich | `config/waters.json` |
 | 5 | **Seehöhe Bodensee 395 m** für das Wetter | Pegelnullpunkt 392,14 m + typischer Wasserstand um 3 m | `config/waters.json` |

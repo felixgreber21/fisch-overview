@@ -18,7 +18,27 @@
 
 **Eis** (Heuristik): wahrscheinlich, wenn die Frostsumme der letzten 30 Tage ≥ 40 K·d und das EWMA ≤ 0,5 °C ist. Möglich, wenn das EWMA ≤ 1,5 °C oder die Frostsumme ≥ 15 K·d ist. In beiden Fällen zeigt die App die Warnung „Eis nicht betreten“ statt einer Fangchance. Bewusst vorsichtig gewählt und nicht kalibriert.
 
+## 1b. Wasserfarbe aus Sentinel-2 (seit 02.12.2026)
+
+`scripts/lib/satellite.mjs`, `scripts/lib/cog.mjs`, Parameter in `config/satellite.json`.
+
+1. STAC-Suche (Earth Search, AWS Open Data) nach Sentinel-2-L2A-Szenen der letzten 30 Tage am Satellitenpunkt des Gewässers (Bodensee: ca. 1,5 km vor Bregenz; Alpseen/Sihlsee: Seekoordinate; Kanal: zu schmal, kein Wert).
+2. Je Szene, neueste zuerst: Szenenklassifikation (SCL) 3×3 Pixel. Wolken, Wolkenschatten oder Zirren → nächste Szene. Schnee/Eis → Ergebnis „Eis / Schnee“, das zusätzlich die Eiswarnung auslöst (Aufnahme ≤ 14 Tage alt). Wasser → Reflexionen der Bänder B2, B3, B4 und B5 (Median 3×3).
+3. Zu dunkel (Gelände- oder Wolkenschatten, im Winter bei Bergseen häufig) oder zu hell (Eis, Dunst) → nächste Szene.
+4. Einordnung (**Heuristik**, Schwellen nicht kalibriert): NDTI = (Rot − Grün)/(Rot + Grün) (Lacaux et al. 2007) über −0,05 und Grün > 0,03 → „bräunlich“. NDCI = (RE1 − Rot)/(RE1 + Rot) (Mishra & Mishra 2012) über 0,1 bei Grün > Rot → „grünlich“. Sonst „klar“.
+5. Der Farbpunkt in der App ist die aufgehellte Satellitenfarbe des Wassers (nur zur Anschauung).
+
+Getestet am 01./02.12.2026 mit echten Szenen: Bodensee klar (01.12.), Spullersee klar (08.11., neuere Szenen im Bergschatten verworfen), Formarinsee und Seewaldsee Eis/Schnee, Sihlsee klar (28.11., Szene vom 01.12. als zu hell verworfen).
+
 ## 2. Fangchance (Score 0–100)
+
+**Seit 02.12.2026 allgemein:** Je Stunde wird für jede belegte Art (plus eigene Zielarten) ein Wert berechnet. Angezeigt wird das **Mittel der drei besten Arten**. Arten mit Fangverbot oder außerhalb der Saison zählen nicht. Ohne belegte Arten gilt das Profil „Fische allgemein“ ohne Temperaturfaktor.
+
+**Luftdruck – Studienlage (Recherche 02.12.2026):**
+- Kuparinen, Klefoth & Arlinghaus (2010), kontrolliertes Ganzsee-Experiment mit Hecht: **kein Effekt** des Luftdrucks. Fänge höher in der Dämmerung, bei Voll- und Neumond sowie bei kühlem Wasser und starkem Wind (zusammengefasst in Arlinghaus et al. 2017, Fisheries Research 186).
+- Røste (2020, Masterarbeit NMBU): höhere Fangwahrscheinlichkeit bei **niedrigem** Luftdruck (nicht begutachtet).
+- Mehrjährige Fangstatistik Escanaba Lake (Zander/Walleye): Luftdruck nicht signifikant (nur über eine Zusammenfassung gefunden, Original nicht geprüft).
+- Fazit: Der Luftdruck ist aufgenommen (fallend 1,0 · stabil 0,75 · steigend 0,5 · Frontdurchgang ≥ 4 hPa/6 h 0,4–0,6), aber nur mit Gewicht 0,15 und dem Label **schwach**. Dämmerung und Mondphase sind durch Kuparinen et al. (2010) jetzt als **schwach belegt** gekennzeichnet statt als Heuristik.
 
 `src/lib/score.js`, Konfiguration in `config/species.json`. Je Art und Stunde wird ein gewichteter Mittelwert der **verfügbaren** Faktoren gebildet:
 

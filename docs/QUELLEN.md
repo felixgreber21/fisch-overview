@@ -13,7 +13,8 @@ Stand der Prüfung: **01.12.2026**. Alle Abrufe wurden mit Node (`fetch`) real a
 | `open-meteo` | Open-Meteo Forecast API | `https://api.open-meteo.com/v1/forecast` mit `elevation=<Seehöhe>`, `past_days=60`, `forecast_days=3`, `timezone=Europe/Vienna` | `temperature_2m`, `surface_pressure`, `wind_speed_10m`, `wind_gusts_10m`, `cloud_cover`, `precipitation`, `snowfall`, `freezing_level_height`, `weather_code` | °C, hPa, km/h, %, mm, cm, m, WMO-Code | CC BY 4.0, nicht-kommerziell kostenlos. Attribution in der App (Footer). | ja |
 | `open-meteo-elevation` | Open-Meteo Elevation API (Copernicus DEM 90 m) | `https://api.open-meteo.com/v1/elevation` | `elevation` | m | CC BY 4.0 | ja (nur zur Gegenprüfung der Höhen) |
 | `astro-lokal` | Eigene Berechnung (Sonne/Mond) | – | Sonnenauf-/-untergang, Dämmerung, Mondphase, Mondauf-/-untergang | – | Algorithmen nach den Formeln von *Astronomy Answers* (aa.quae.nl), wie sie auch SunCalc (BSD-2, V. Agafonkin) verwendet. Eigene Implementierung, kein CDN. | ja (Unit-Test gegen Referenzwerte) |
-| `copernicus-lwq` | Copernicus Land Monitoring – Lake Water Quality | – | Trübung/Farbe Bodensee | – | Phase 2, nicht implementiert | nein |
+| `sentinel-2` | Copernicus Sentinel-2 L2A über AWS Open Data (Element 84 Earth Search) | STAC `https://earth-search.aws.element84.com/v1/search`, Cloud-Optimized GeoTIFFs `sentinel-cogs.s3.us-west-2.amazonaws.com` (HTTP-Range) | SCL (Szenenklasse), B02/B03/B04 (10 m), B05 (20 m); `earthsearch:boa_offset_applied` beachtet | Reflexion (Wert × 0,0001) | Copernicus-Daten frei mit Quellenangabe | ja (02.12.2026, 5 Seen) |
+| `copernicus-lwq` | Copernicus Land Monitoring – Lake Water Quality | – | Trübung/Farbe Bodensee | – | ersetzt durch eigene Sentinel-2-Auswertung (kein Konto nötig) | nein |
 
 ## Abweichungen von deinen Annahmen
 
