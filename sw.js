@@ -1,6 +1,6 @@
 // Service Worker: App-Hülle offline, Daten "netzwerk zuerst, sonst letzter Stand".
 // Versionsnummer bei Änderungen an der App-Hülle erhöhen.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL = `fischbuch-shell-${VERSION}`;
 const DATA = 'fischbuch-data';
 
@@ -19,7 +19,7 @@ async function precacheData() {
   try {
     const cache = await caches.open(DATA);
     const base = new URL('./', self.registration.scope).pathname;
-    const files = ['data/index.json', 'data/meta.json', ...['waters', 'species', 'temp-model', 'lure-rules', 'rules', 'sources'].map((n) => `config/${n}.json`)];
+    const files = ['data/index.json', 'data/meta.json', ...['waters', 'species', 'temp-model', 'lure-rules', 'rules', 'sources', 'satellite'].map((n) => `config/${n}.json`)];
     const idx = await fetch('data/index.json', { cache: 'no-cache' }).then((r) => r.json());
     for (const w of idx.waters || []) files.push(`data/${w.file}`);
     await Promise.all(files.map(async (f) => {
