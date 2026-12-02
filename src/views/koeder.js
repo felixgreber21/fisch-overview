@@ -3,8 +3,6 @@ import { esc } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
 import { fishSvg } from '../ui/fish.js';
 import { lureBlock, speciesFor, activeWater } from './lage.js';
-import { scoreDay } from '../lib/score.js';
-import { localDate } from '../lib/time.js';
 
 export function renderKoeder(state) {
   const lr = state.cfg['lure-rules'];
@@ -16,12 +14,8 @@ export function renderKoeder(state) {
 
   if (w && d && state.lures.length) {
     const { alle } = speciesFor(state, w);
-    const artId = alle.includes(state.art[w.id]) ? state.art[w.id] : alle[0];
-    if (artId) {
-      const res = scoreDay({ water: w, data: d, species: state.cfg.species, rules: state.cfg.rules, now: Date.now() }, artId, localDate(Date.now()));
-      html += `<p class="small muted">Empfehlung für ${esc(w.kurzname)} · Gewässer und Art wählst du auf der Startseite.</p>`;
-      html += lureBlock(state, w, d, artId, res, false);
-    }
+    html += `<p class="small muted">Empfehlung für ${esc(w.kurzname)} (Gewässer auf der Startseite wählen).</p>`;
+    html += lureBlock(state, w, d, alle, null, false);
   }
 
   if (!state.lures.length) {

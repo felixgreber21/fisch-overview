@@ -19,8 +19,17 @@ export function renderQuellen(state) {
     <li>Code: MIT. Zeichnungen und Icons: eigene Arbeiten.</li></ul></div>`;
 
   html += `<div class="card glass" id="score"><h2>So entsteht die Fangchance</h2>
+    <p class="small">Die Zahl ist allgemein: Für jede belegte Fischart des Gewässers wird stündlich ein Wert berechnet, angezeigt wird das Mittel der drei besten Arten. Ohne belegte Arten gilt ein allgemeines Profil ohne Temperaturfaktor.</p>
     ${Object.values(sp.faktoren).map((f) => `<p class="small"><strong>${esc(f.label)}</strong> · Gewicht ${f.gewicht} ${evidenceBadge(f.evidenz)}<br><span class="muted">${esc(f.erklaerung)}</span></p>`).join('')}
     <p class="small muted">Temperaturbereiche: <a href="${esc(sp.quellen.lfu2007.url)}" target="_blank" rel="noopener">LfU Bayern 2007</a>. Für Prognosetage wird die gemessene Wassertemperatur fortgeschrieben und zählt nur halb. Bei Gewitter, Eis, Hochwasser oder Fangverbot gibt es statt einer Zahl eine Anmerkung.</p></div>`;
+
+  const sat = cfg.satellite;
+  if (sat) {
+    html += `<div class="card glass" id="satellit"><h2>So wird die Wasserfarbe bestimmt</h2>
+      <p class="small">Aus der jüngsten wolkenfreien Aufnahme der Satelliten Sentinel-2 (EU-Copernicus) der letzten ${sat.tage} Tage, 3 × 3 Pixel (10–20 m) am See. Wolken, Schatten und Eis werden über die Szenenklassifikation und Helligkeit aussortiert.</p>
+      <ul class="small" style="padding-left:18px">${sat.quelle.indizes.map((i) => `<li><strong>${esc(i.kurz)}</strong>: ${esc(i.formel)} – ${esc(i.bedeutung)}</li>`).join('')}</ul>
+      <p class="small muted">Einordnung in klar / grünlich / bräunlich mit festen Schwellen ${evidenceBadge(sat.schwellen.evidenz)} – nicht kalibriert. Zu schmale Gewässer (Koblacher Kanal) sind nicht messbar. ${esc(sat.quelle.lizenz)}.</p></div>`;
+  }
 
   html += `<div class="card glass" id="modell"><h2>So wird die Wassertemperatur geschätzt</h2>
     <p class="small">${esc(tm.methode)} Glättung ${de(tm.parameter.tau_tage, 0)} Tage, Sommer +2 °C, Spanne ±${tm.parameter.spanne_c.sommer}–${tm.parameter.spanne_c.sonst} °C.</p>

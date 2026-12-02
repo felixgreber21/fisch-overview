@@ -15,6 +15,18 @@ export function renderGewaesser(state) {
   const b = w.bestand || {};
   let html = `<a class="back" href="#/lage">‹ Zurück</a><h1>${esc(w.name)}</h1>`;
 
+  // Messwerte im Detail (auf der Startseite nur die Zahl)
+  const t = d?.waterTemp, l = d?.level, f = d?.flow, s = d?.satellite, c = d?.clarity;
+  const SAT = { klar: 'klar', gruenlich: 'grünlich (Algen)', braeunlich: 'bräunlich (Schwebstoffe)', eis: 'Eis / Schnee' };
+  const rows = [];
+  if (t?.value != null) rows.push(['Wasser', `${t.kind === 'geschaetzt' ? '≈ ' : ''}${de(t.value)} °C · ${t.kind === 'geschaetzt' ? `Schätzung ${de(t.lo)}–${de(t.hi)} °C` : `${esc(t.depth || '')}, ${t.rejected ? 'Tagesmittel ' + fmtDate(t.time) : fmtDateTime(t.time)}`}${t.rejected ? `<br><span class="small muted">Aktueller Wert ${de(t.rejected.value)} °C als unplausibel verworfen.</span>` : ''}`]);
+  if (f?.value != null) rows.push(['Abfluss', `${de(f.value, 2)} m³/s${f.trend24pct != null ? ` (${f.trend24pct > 0 ? '+' : ''}${f.trend24pct} % in 24 h)` : ''} · ${fmtDateTime(f.time)}<br><span class="small muted">${esc(f.note || '')}</span>`]);
+  if (l?.value != null) rows.push(['Pegel', `${de(l.value, 0)} cm${l.trend24 != null ? ` (${l.trend24 > 0 ? '+' : ''}${l.trend24} cm in 24 h)` : ''} · ${fmtDateTime(l.time)}<br><span class="small muted">${esc(l.ref || '')}</span>`]);
+  if (s?.stufe) rows.push(['Wasserfarbe', `${s.color ? `<span class="swatch" style="background:${esc(s.color)}"></span> ` : ''}${esc(SAT[s.stufe])} · Sentinel-2, ${fmtDate(s.time)}${s.ndti != null ? `<br><span class="small muted">Trübungsindex NDTI ${de(s.ndti, 2)}${s.ndci != null ? ` · Chlorophyllindex NDCI ${de(s.ndci, 2)}` : ''} · Einordnung: Heuristik</span>` : ''}`]);
+  else if (w.satellit) rows.push(['Wasserfarbe', `<span class="muted">${esc(s?.note || 'keine brauchbare Aufnahme')}</span>`]);
+  if (c?.kind === 'ages') rows.push(['Sichttiefe', `${de(c.secchi_m)} m · AGES ${esc(c.site)}, ${fmtDate(c.time)}`]);
+  if (rows.length) html += `<div class="card glass"><h2>Messwerte</h2><table><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>`;
+
   // Bestand
   const mine = state.diary.filter((e) => e.gewaesser === w.id);
   const fische = mine.reduce((s, e) => s + (Number(e.anzahl) || 0), 0);
