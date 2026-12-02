@@ -4,14 +4,29 @@
     "lfu2007": {
       "titel": "Reinartz, R. (2007): Auswirkungen der Gewässererwärmung auf die Physiologie und Ökologie der Süßwasserfische Bayerns. Literaturstudie im Auftrag des Bayerischen Landesamtes für Umwelt, Kap. 3.2.8",
       "url": "https://www.nid.bayern.de/doc/Auswirkungen%20der%20Gew%C3%A4ssererw%C3%A4rmung-Literaturstudie%20LFU%20Bayern_Datum.pdf"
+    },
+    "kuparinen2010": {
+      "titel": "Kuparinen, Klefoth & Arlinghaus (2010): Abiotic and fishing-related correlates of angling catches in pike (Esox lucius). Fisheries Research 105; zusammengefasst in Arlinghaus et al. (2017), Fisheries Research 186: 648–657",
+      "url": "https://www.ifishman.de/fileadmin/user_upload/Publikationen/2016/ArlinghausEtal_2017_FishRes.pdf",
+      "aussage": "Hecht-Fänge (kontrolliertes Ganzsee-Experiment): höher in Dämmerung, Spitzen bei Voll- und Neumond, höher bei kühlem Wasser und starkem Wind; Luftdruck ohne Effekt."
+    },
+    "roste2020": {
+      "titel": "Røste (2020): Masterarbeit NMBU – Hechtfänge, Umweltfaktoren und Telemetrie",
+      "url": "https://static02.nmbu.no/mina/studier/moppgaver/2020-Roste.pdf",
+      "aussage": "Fangwahrscheinlichkeit bei niedrigem Luftdruck höher (Abschlussarbeit, nicht peer-reviewed)."
     }
+  },
+  "allgemein": {
+    "_hinweis": "Allgemeine Fangchance je Stunde = Mittel der drei besten Arten des Gewässers (belegte + eigene Zielarten). Ohne Arten: Profil 'Fische allgemein' ohne Temperaturfaktor.",
+    "top_n": 3,
+    "fallback": { "name": "Fische allgemein", "latein": "", "scorebar": true, "aktivitaet": "daemmerung", "svg": "weissfisch", "temperatur": null, "temperatur_hinweis": "Keine belegten Arten – ohne Temperaturfaktor." }
   },
   "faktoren": {
     "temperatur": { "gewicht": 0.5, "evidenz": "stark", "label": "Wassertemperatur", "quelle": "lfu2007", "erklaerung": "Liegt die Wassertemperatur im Optimumsbereich der Art (Adulte), ist der Faktor 1. Außerhalb sinkt er linear bis 0 an der kritischen Grenze. Bei geschätzter Temperatur zählt der Faktor nur halb (Unsicherheit)." },
-    "tageszeit": { "gewicht": 0.25, "evidenz": "Heuristik", "label": "Tageszeit / Dämmerung", "quelle": null, "erklaerung": "Anglerheuristik: Dämmerung (±90 min um Sonnenauf- und -untergang) gilt als gute Beißzeit. Für die Aktivitätsmuster je Art wurde keine geprüfte Quelle gefunden." },
-    "wetter": { "gewicht": 0.1, "evidenz": "Heuristik", "label": "Wetterstabilität / Luftdrucktrend", "quelle": null, "erklaerung": "Stabiler oder langsam fallender Luftdruck gilt als günstig, schnelle Änderungen (> 4 hPa in 6 h) als ungünstig. Keine belastbare Studie gefunden, deshalb gering gewichtet." },
+    "tageszeit": { "gewicht": 0.25, "evidenz": "schwach", "label": "Tageszeit / Dämmerung", "quelle": "kuparinen2010", "erklaerung": "Dämmerung (±90 min um Sonnenauf- und -untergang) ist günstig: Hechtfänge waren in der Dämmerung erhöht (Kuparinen et al. 2010). Die Aktivität je Art (Tag/Nacht) ist eine Heuristik." },
+    "luftdruck": { "gewicht": 0.15, "evidenz": "schwach", "label": "Luftdruck", "quelle": "roste2020", "erklaerung": "Fallender oder tiefer Luftdruck gilt als günstig, steigender als ungünstig, sehr schnelle Wechsel (Front) als ungünstig. Studienlage widersprüchlich: Kuparinen et al. (2010) fanden bei Hecht keinen Effekt, eine Masterarbeit (Røste 2020) höhere Fänge bei tiefem Druck. Deshalb nur mäßig gewichtet." },
     "pegel": { "gewicht": 0.1, "evidenz": "Heuristik", "label": "Pegeltrend / Trübung", "quelle": null, "erklaerung": "Schnell steigender Pegel oder Abfluss bzw. starke Trübung gilt als ungünstig, leicht steigender Abfluss im Fließgewässer als neutral bis günstig. Nur wenn Messdaten vorliegen." },
-    "mond": { "gewicht": 0.05, "evidenz": "Heuristik", "label": "Mondphase", "quelle": null, "erklaerung": "Voll- und Neumond werden in der Anglerliteratur oft als günstig genannt. Eine geprüfte Studie wurde nicht gefunden; die Studienlage gilt als widersprüchlich. Sehr gering gewichtet." }
+    "mond": { "gewicht": 0.05, "evidenz": "schwach", "label": "Mondphase", "quelle": "kuparinen2010", "erklaerung": "Hechtfänge hatten Spitzen bei Voll- und Neumond (Kuparinen et al. 2010). Nur eine Art, ein See – sehr gering gewichtet." }
   },
   "warnungen": {
     "gewitter_wmo": [95, 96, 99],

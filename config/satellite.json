@@ -1,0 +1,25 @@
+{
+  "_hinweis": "Wasserfarbe aus Sentinel-2 L2A (Copernicus-Programm der EU/ESA), frei abrufbar über AWS Open Data / Earth Search STAC. Einordnung ist eine Heuristik auf Basis zweier publizierter Indizes; die Schwellen sind nicht kalibriert.",
+  "quelle": {
+    "daten": "Copernicus Sentinel-2 L2A, bereitgestellt über AWS Open Data (Element 84 Earth Search)",
+    "url": "https://earth-search.aws.element84.com/v1",
+    "lizenz": "Copernicus Sentinel data – frei nutzbar mit Quellenangabe ('Contains modified Copernicus Sentinel data [Jahr]')",
+    "indizes": [
+      { "kurz": "NDTI (Lacaux et al. 2007)", "formel": "(Rot − Grün) / (Rot + Grün)", "bedeutung": "Trübung durch Schwebstoffe" },
+      { "kurz": "NDCI (Mishra & Mishra 2012)", "formel": "(Red Edge 1 − Rot) / (Red Edge 1 + Rot)", "bedeutung": "Chlorophyll / Algen" }
+    ]
+  },
+  "tage": 30,
+  "max_szenen": 6,
+  "schwellen": {
+    "evidenz": "Heuristik",
+    "ndti_braeunlich": -0.05,
+    "min_gruen_trueb": 0.03,
+    "ndci_gruenlich": 0.1,
+    "min_signal": 0.01,
+    "min_hell": 0.003,
+    "min_hell_hinweis": "Dunkler: Gelände- oder Wolkenschatten (im Winter bei Bergseen häufig) – Szene wird übersprungen.",
+    "max_hell": 0.12,
+    "max_hell_hinweis": "Heller: Eis, Schnee, Dunst oder Wolkenrand, nicht offenes Wasser – Szene wird übersprungen."
+  }
+}

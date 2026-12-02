@@ -10,10 +10,19 @@
       "status": "aktiv",
       "bundesland": "Vorarlberg",
       "gemeinde": "Bregenz",
-      "koordinaten": { "lat": 47.5066, "lon": 9.73427, "quelle": "AGES-Badestelle 'Bodensee, Strandbad Bregenz' (AT3420000300030050); Pegel Bregenz liegt in der Nähe" },
+      "koordinaten": {
+        "lat": 47.5066,
+        "lon": 9.73427,
+        "quelle": "AGES-Badestelle 'Bodensee, Strandbad Bregenz' (AT3420000300030050); Pegel Bregenz liegt in der Nähe"
+      },
       "hoehe_m": 395,
       "hoehe_quelle": "Seespiegel ca. 395 m ü. A. = Pegelnullpunkt 392,14 m ü. A. (VoWIS) + Wasserstand um 3 m; DEM (Open-Meteo) 394 m",
-      "datenquellen": ["vowis-bodensee", "ages-badegewaesser", "open-meteo"],
+      "datenquellen": [
+        "vowis-bodensee",
+        "ages-badegewaesser",
+        "open-meteo",
+        "sentinel-2"
+      ],
       "ages_id": "AT3420000300030050",
       "grenzwerte": {
         "hochwasser_pegel_cm": 460,
@@ -22,7 +31,37 @@
       "bewirtschafter": "unbekannt",
       "bewirtschafter_hinweis": "Für den Vorarlberger Bodenseeteil gibt es eine Fischereikarte der IGKB (Bereich Vorarlberg, 2021). Wer die Erlaubnis ausgibt, wurde nicht verifiziert.",
       "bewirtschafter_link": "https://www.igkb.org/fileadmin/user_upload/Downloads/Daten_und_Karten/Fischereikarten/Fischereikarte_Bereich_Vorarlberg_2021_.pdf",
-      "arten": ["felchen", "flussbarsch", "hecht", "zander", "seeforelle", "seesaibling", "truesche", "aal", "brachse", "rotauge", "karpfen", "schleie", "wels", "aitel", "regenbogenforelle", "rotfeder", "laube", "karausche", "blicke", "aesche", "nase", "barbe", "hasel", "gruendling", "kaulbarsch", "groppe", "elritze", "bartgrundel", "stichling"],
+      "arten": [
+        "felchen",
+        "flussbarsch",
+        "hecht",
+        "zander",
+        "seeforelle",
+        "seesaibling",
+        "truesche",
+        "aal",
+        "brachse",
+        "rotauge",
+        "karpfen",
+        "schleie",
+        "wels",
+        "aitel",
+        "regenbogenforelle",
+        "rotfeder",
+        "laube",
+        "karausche",
+        "blicke",
+        "aesche",
+        "nase",
+        "barbe",
+        "hasel",
+        "gruendling",
+        "kaulbarsch",
+        "groppe",
+        "elritze",
+        "bartgrundel",
+        "stichling"
+      ],
       "arten_quelle": "IBKF, 'Fische des Bodensees' (ibkf.org/fische-des-bodensees-2), abgerufen 01.12.2026. Laut IBKF leben rund 36 Arten im Obersee, darunter Flussarten nur in Mündungsbereichen.",
       "arten_belegqualitaet": "amtlich",
       "bestand": {
@@ -34,7 +73,12 @@
         "jahr": 2026,
         "geprueft_am": "2026-12-01"
       },
-      "hinweis": "Wasserstand und Temperatur: Pegel Bregenz (Land Vorarlberg, Rohdaten). Die Sichttiefe kommt von der AGES-Badestelle Strandbad Bregenz und wird nur in der Badesaison gemessen."
+      "hinweis": "Wasserstand und Temperatur: Pegel Bregenz (Land Vorarlberg, Rohdaten). Die Sichttiefe kommt von der AGES-Badestelle Strandbad Bregenz und wird nur in der Badesaison gemessen.",
+      "satellit": {
+        "lat": 47.52,
+        "lon": 9.715,
+        "hinweis": "ca. 1,5 km vor Bregenz im offenen See (ufernahe Pixel sind Mischpixel)"
+      }
     },
     {
       "id": "spullersee",
@@ -44,15 +88,28 @@
       "status": "aktiv",
       "bundesland": "Vorarlberg",
       "gemeinde": "Dalaas (Wald am Arlberg), Zufahrt über Lech-Zug",
-      "koordinaten": { "lat": 47.155556, "lon": 10.077222, "quelle": "de.wikipedia.org 'Spullersee' (47°9′20″N 10°4′38″E)" },
+      "koordinaten": {
+        "lat": 47.155556,
+        "lon": 10.077222,
+        "quelle": "de.wikipedia.org 'Spullersee' (47°9′20″N 10°4′38″E)"
+      },
       "hoehe_m": 1826,
       "hoehe_quelle": "de.wikipedia.org: 1826 m; Lech Zürs Tourismus: 1810 m; DEM (Open-Meteo) am Koordinatenpunkt 1818 m. Stausee mit schwankendem Spiegel.",
-      "datenquellen": ["open-meteo"],
+      "datenquellen": [
+        "open-meteo",
+        "sentinel-2"
+      ],
       "grenzwerte": {},
       "bewirtschafter": "unbekannt",
       "bewirtschafter_hinweis": "Laut Lech Zürs Tourismus gibt es Tageskarten (41 €) über Hejfish oder bei Lech Zürs Tourismus. Der Speicher gehört zum Bahnstrom-Kraftwerk der ÖBB.",
       "bewirtschafter_link": "https://www.lechzuers.com/de/sommer/aktivitaeten/fischen",
-      "arten": ["bachforelle", "seeforelle", "regenbogenforelle", "seesaibling", "bachsaibling"],
+      "arten": [
+        "bachforelle",
+        "seeforelle",
+        "regenbogenforelle",
+        "seesaibling",
+        "bachsaibling"
+      ],
       "arten_quelle": "Lech Zürs Tourismus, 'Fischen in Lech Zürs' (abgerufen 01.12.2026): 'Bestand an Salmoniden wie Bach-, See-, Regenbogenforellen sowie See- und Bachsaiblinge'.",
       "arten_belegqualitaet": "Tourismusverband (nicht amtlich)",
       "bestand": {
@@ -63,7 +120,12 @@
         "jahr": null,
         "geprueft_am": "2026-12-01"
       },
-      "hinweis": "Keine Messdaten für Wasserstand und Temperatur öffentlich verfügbar. Laut Lech Zürs Tourismus ist im gesamten Gebiet das Fischen mit Widerhaken verboten (beim Bewirtschafter prüfen)."
+      "hinweis": "Keine Messdaten für Wasserstand und Temperatur öffentlich verfügbar. Laut Lech Zürs Tourismus ist im gesamten Gebiet das Fischen mit Widerhaken verboten (beim Bewirtschafter prüfen).",
+      "satellit": {
+        "lat": 47.155556,
+        "lon": 10.077222,
+        "hinweis": "Seekoordinate"
+      }
     },
     {
       "id": "formarinsee",
@@ -73,16 +135,28 @@
       "status": "aktiv",
       "bundesland": "Vorarlberg",
       "gemeinde": "Dalaas",
-      "koordinaten": { "lat": 47.167778, "lon": 9.991111, "quelle": "de.wikipedia.org 'Formarinsee' (47°10′04″N 9°59′28″E)" },
+      "koordinaten": {
+        "lat": 47.167778,
+        "lon": 9.991111,
+        "quelle": "de.wikipedia.org 'Formarinsee' (47°10′04″N 9°59′28″E)"
+      },
       "hoehe_m": 1793,
       "hoehe_quelle": "de.wikipedia.org: 1793 m ü. A.; DEM (Open-Meteo) 1786 m",
-      "datenquellen": ["open-meteo"],
+      "datenquellen": [
+        "open-meteo",
+        "sentinel-2"
+      ],
       "grenzwerte": {},
       "bewirtschafter": "Fischereiverein Klostertal",
       "bewirtschafter_quelle": "Lech Zürs Tourismus (abgerufen 01.12.2026)",
       "bewirtschafter_hinweis": "Tageskarte laut Lech Zürs Tourismus 40 € (Stand Abruf). Tageskarten über Hejfish oder Lech Zürs Tourismus.",
       "bewirtschafter_link": "https://www.lechzuers.com/de/sommer/aktivitaeten/fischen",
-      "arten": ["regenbogenforelle", "bachforelle", "seesaibling", "bachsaibling"],
+      "arten": [
+        "regenbogenforelle",
+        "bachforelle",
+        "seesaibling",
+        "bachsaibling"
+      ],
       "arten_quelle": "Lech Zürs Tourismus: 'guter Bestand an Regenbogen- und Bachforellen'; im Abschnitt zu Formarinsee und Spullersee zusammen: Revier geteilt 'mit See- und Bachsaiblingen'.",
       "arten_belegqualitaet": "Tourismusverband (nicht amtlich)",
       "bestand": {
@@ -93,7 +167,12 @@
         "jahr": null,
         "geprueft_am": "2026-12-01"
       },
-      "hinweis": "Kleiner Hochgebirgssee, der sich laut Wikipedia jedes Jahr aus Schmelzwasser neu bildet. Keine Messdaten öffentlich verfügbar."
+      "hinweis": "Kleiner Hochgebirgssee, der sich laut Wikipedia jedes Jahr aus Schmelzwasser neu bildet. Keine Messdaten öffentlich verfügbar.",
+      "satellit": {
+        "lat": 47.167778,
+        "lon": 9.991111,
+        "hinweis": "Seekoordinate"
+      }
     },
     {
       "id": "seewaldsee",
@@ -103,15 +182,26 @@
       "status": "aktiv",
       "bundesland": "Vorarlberg",
       "gemeinde": "Fontanella (Großes Walsertal)",
-      "koordinaten": { "lat": 47.246428, "lon": 9.928008, "quelle": "de.wikipedia.org 'Seewaldsee (Fontanella)', Einzelnachweis VOGIS (Land Vorarlberg)" },
+      "koordinaten": {
+        "lat": 47.246428,
+        "lon": 9.928008,
+        "quelle": "de.wikipedia.org 'Seewaldsee (Fontanella)', Einzelnachweis VOGIS (Land Vorarlberg)"
+      },
       "hoehe_m": 1132,
       "hoehe_quelle": "VOGIS über de.wikipedia.org: 1132 m ü. A.; DEM (Open-Meteo) 1142 m",
-      "datenquellen": ["open-meteo"],
+      "datenquellen": [
+        "open-meteo",
+        "sentinel-2"
+      ],
       "grenzwerte": {},
       "bewirtschafter": "unbekannt",
       "bewirtschafter_hinweis": "Laut Tourismusangabe Angeln mit Tageskarte, Saison 1. Mai bis 30. November. Ausgabestelle nicht verifiziert.",
       "bewirtschafter_link": null,
-      "arten": ["hecht", "karpfen", "regenbogenforelle"],
+      "arten": [
+        "hecht",
+        "karpfen",
+        "regenbogenforelle"
+      ],
       "arten_quelle": "Biosphärenpark Großes Walsertal / vorarlberg-alpenregion.at (nur als Suchergebnis-Auszug gelesen, Seite beim Direktabruf 404): 'carp, pike and rainbow trout'.",
       "arten_belegqualitaet": "Tourismusangabe, nur als Auszug geprüft (schwach)",
       "verwechslung": "Es gibt einen zweiten Seewaldsee in St. Koloman (Bundesland Salzburg, ca. 1074 m, AGES-Badestelle AT3230001200200010). Hier ist der Vorarlberger See in Fontanella gemeint. Am Salzburger See gilt Salzburger Fischereirecht.",
@@ -123,7 +213,12 @@
         "jahr": null,
         "geprueft_am": "2026-12-01"
       },
-      "hinweis": "Kleiner Gebirgssee (ca. 1,2 ha) ohne ober­irdischen Zu- und Abfluss. Keine Messdaten öffentlich verfügbar."
+      "hinweis": "Kleiner Gebirgssee (ca. 1,2 ha) ohne ober­irdischen Zu- und Abfluss. Keine Messdaten öffentlich verfügbar.",
+      "satellit": {
+        "lat": 47.246428,
+        "lon": 9.928008,
+        "hinweis": "Seekoordinate"
+      }
     },
     {
       "id": "koblacher-kanal",
@@ -133,11 +228,22 @@
       "status": "aktiv",
       "bundesland": "Vorarlberg",
       "gemeinde": "Koblach",
-      "koordinaten": { "lat": 47.313278, "lon": 9.599528, "quelle": "Ursprung des Rheintalbinnenkanals laut de.wikipedia.org (47°18′47.8″N 9°35′58.3″E), Gemeinde Koblach" },
+      "koordinaten": {
+        "lat": 47.313278,
+        "lon": 9.599528,
+        "quelle": "Ursprung des Rheintalbinnenkanals laut de.wikipedia.org (47°18′47.8″N 9°35′58.3″E), Gemeinde Koblach"
+      },
       "hoehe_m": 422,
       "hoehe_quelle": "DEM (Open-Meteo) am Koordinatenpunkt",
-      "datenquellen": ["vowis-abfluss", "open-meteo"],
-      "vowis_station": { "hzbnr": "200220", "name": "Lustenau (Hofsteig)", "hinweis": "Pegel am selben Gewässer (Rheintal-Binnenkanal, Fluss-km 1,85), rund 17 km flussab von Koblach – nicht direkt am Angelplatz." },
+      "datenquellen": [
+        "vowis-abfluss",
+        "open-meteo"
+      ],
+      "vowis_station": {
+        "hzbnr": "200220",
+        "name": "Lustenau (Hofsteig)",
+        "hinweis": "Pegel am selben Gewässer (Rheintal-Binnenkanal, Fluss-km 1,85), rund 17 km flussab von Koblach – nicht direkt am Angelplatz."
+      },
       "grenzwerte": {
         "hochwasser_abfluss_m3s": 35,
         "mittel_abfluss_m3s": 1.98,
@@ -168,10 +274,17 @@
       "status": "aktiv",
       "bundesland": "Kanton Schwyz (Schweiz)",
       "gemeinde": "Einsiedeln / Unteriberg",
-      "koordinaten": { "lat": 47.1225, "lon": 8.785556, "quelle": "de.wikipedia.org 'Sihlsee' (47°7′21″N 8°47′8″E)" },
+      "koordinaten": {
+        "lat": 47.1225,
+        "lon": 8.785556,
+        "quelle": "de.wikipedia.org 'Sihlsee' (47°7′21″N 8°47′8″E)"
+      },
       "hoehe_m": 889,
       "hoehe_quelle": "Stauziel 889 m ü. M. (de.wikipedia.org); Spiegel schwankt mit dem Etzelwerk-Betrieb",
-      "datenquellen": ["open-meteo"],
+      "datenquellen": [
+        "open-meteo",
+        "sentinel-2"
+      ],
       "grenzwerte": {},
       "bewirtschafter": "Fischereiverein Einsiedeln (Pächter)",
       "bewirtschafter_quelle": "Kanton Schwyz, Amt für Gewässer – Fischerei, häufige Fragen (abgerufen 02.12.2026)",
@@ -181,8 +294,20 @@
       "arten_quelle": "Keine belegte Artenliste gefunden. Die Ausführungsbestimmungen für den Sihlsee beim Pächter prüfen. Eigene Zielarten kannst du in den Einstellungen ergänzen.",
       "arten_belegqualitaet": "keine",
       "namenshinweis": "Gemeldet als 'Sielsee'/'Siehlsee'. Angenommen: Sihlsee (CH). Alternative: Sieglsee im Tiroler Lechtal.",
-      "bestand": { "label": "keine", "label_bedeutung": "Datenlage", "text": "Keine Bestandsdaten gefunden. Beim Pächter nachfragen.", "quelle": null, "jahr": null, "geprueft_am": "2026-12-02" },
-      "hinweis": "Größter Stausee der Schweiz (Etzelwerk). Keine öffentlichen Messdaten eingebunden; Wassertemperatur geschätzt."
+      "bestand": {
+        "label": "keine",
+        "label_bedeutung": "Datenlage",
+        "text": "Keine Bestandsdaten gefunden. Beim Pächter nachfragen.",
+        "quelle": null,
+        "jahr": null,
+        "geprueft_am": "2026-12-02"
+      },
+      "hinweis": "Größter Stausee der Schweiz (Etzelwerk). Keine öffentlichen Messdaten eingebunden; Wassertemperatur geschätzt.",
+      "satellit": {
+        "lat": 47.1225,
+        "lon": 8.785556,
+        "hinweis": "Seekoordinate"
+      }
     }
   ]
 }

@@ -29,6 +29,13 @@
       "lizenz": "CC BY 4.0 – nicht-kommerzielle Nutzung frei",
       "attribution": "Wetterdaten: Open-Meteo.com (CC BY 4.0)"
     },
+    "sentinel-2": {
+      "name": "Copernicus Sentinel-2 L2A (über AWS Open Data / Earth Search)",
+      "kurz": "Satellit",
+      "url": "https://earth-search.aws.element84.com/v1",
+      "lizenz": "Copernicus Sentinel data, frei nutzbar mit Quellenangabe",
+      "attribution": "Wasserfarbe: enthält modifizierte Copernicus Sentinel-Daten"
+    },
     "ibkf": {
       "name": "Internationale Bevollmächtigtenkonferenz für die Bodenseefischerei (IBKF)",
       "url": "https://ibkf.org/",
