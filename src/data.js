@@ -11,7 +11,7 @@ async function getJson(path) {
 
 export async function loadConfig() {
   if (cache.has('config')) return cache.get('config');
-  const names = ['waters', 'species', 'temp-model', 'lure-rules', 'rules', 'sources'];
+  const names = ['waters', 'species', 'temp-model', 'lure-rules', 'rules', 'sources', 'satellite'];
   const res = await Promise.all(names.map((n) => getJson(`config/${n}.json`)));
   const cfg = Object.fromEntries(names.map((n, i) => [n, res[i].json]));
   cache.set('config', cfg);
