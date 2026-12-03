@@ -1,30 +1,22 @@
 {
  "id": "sihlsee",
  "name": "Sihlsee (Einsiedeln, Schweiz)",
- "generatedAt": 1796231775942,
+ "generatedAt": 1796258422830,
  "example": false,
  "exampleNote": null,
  "level": null,
  "flow": null,
  "waterTemp": {
   "kind": "geschaetzt",
-  "value": 2.5,
+  "value": 2.4,
   "lo": 0,
-  "hi": 6.5,
-  "time": 1796231775942,
+  "hi": 6.4,
+  "time": 1796258422830,
   "source": "modell",
-  "status": "ok",
+  "status": "stale",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
   "modellVersion": 1,
   "tage": [
-   {
-    "date": "2026-12-01",
-    "wert": 2.6,
-    "lo": 0,
-    "hi": 6.6,
-    "ewma": 2.6,
-    "prognose": false
-   },
    {
     "date": "2026-12-02",
     "wert": 2.5,
@@ -39,7 +31,7 @@
     "lo": 0,
     "hi": 6.4,
     "ewma": 2.4,
-    "prognose": true
+    "prognose": false
    },
    {
     "date": "2026-12-04",
@@ -95,11 +87,11 @@
   "kind": "keine",
   "value": null,
   "status": "none",
-  "note": "Keine amtliche Quelle. Manuelle Eingabe möglich."
+  "note": "Keine amtliche Quelle."
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796231775942,
   "elevation": 889,
   "modelElevation": 889,
@@ -2366,7 +2358,8 @@
     4.1,
     6.8
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (This operation was aborted)."
  },
  "airDaily": [
   {
@@ -2645,8 +2638,26 @@
  "ice": {
   "stufe": "unwahrscheinlich",
   "frostsumme": 6.2,
-  "ewma": 2.5,
+  "ewma": 2.4,
   "text": "Kein Hinweis auf Eis aus der Lufttemperatur.",
   "evidenz": "Heuristik"
+ },
+ "satellite": {
+  "scene": "S2A_32TMT_20261128_0_L2A",
+  "time": 1795861673661,
+  "cloudCover": 60,
+  "satellit": "sentinel-2a",
+  "stufe": "klar",
+  "ndti": -0.475,
+  "ndci": -0.463,
+  "color": "#4a7664",
+  "refl": {
+   "blue": 0.0214,
+   "green": 0.0306,
+   "red": 0.0109,
+   "re1": 0.004
+  },
+  "source": "sentinel-2",
+  "status": "ok"
  }
 }

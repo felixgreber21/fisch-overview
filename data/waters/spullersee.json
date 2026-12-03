@@ -1,7 +1,7 @@
 {
  "id": "spullersee",
  "name": "Spullersee",
- "generatedAt": 1796231775942,
+ "generatedAt": 1796258422830,
  "example": false,
  "exampleNote": null,
  "level": null,
@@ -11,20 +11,12 @@
   "value": 0,
   "lo": 0,
   "hi": 4,
-  "time": 1796231775942,
+  "time": 1796258422830,
   "source": "modell",
-  "status": "ok",
+  "status": "stale",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
   "modellVersion": 1,
   "tage": [
-   {
-    "date": "2026-12-01",
-    "wert": 0,
-    "lo": 0,
-    "hi": 4,
-    "ewma": -0.7,
-    "prognose": false
-   },
    {
     "date": "2026-12-02",
     "wert": 0,
@@ -39,7 +31,7 @@
     "lo": 0,
     "hi": 4,
     "ewma": -0.2,
-    "prognose": true
+    "prognose": false
    },
    {
     "date": "2026-12-04",
@@ -95,11 +87,11 @@
   "kind": "keine",
   "value": null,
   "status": "none",
-  "note": "Keine amtliche Quelle. Manuelle Eingabe möglich."
+  "note": "Keine amtliche Quelle."
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796231775942,
   "elevation": 1826,
   "modelElevation": 1826,
@@ -2366,7 +2358,8 @@
     9,
     7.9
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 503)."
  },
  "airDaily": [
   {
@@ -2645,8 +2638,26 @@
  "ice": {
   "stufe": "moeglich",
   "frostsumme": 29.6,
-  "ewma": -0.4,
-  "text": "Eis möglich (Frostsumme 30 Tage 29,6 K·d, Luft-Mittel -0,4 °C). Eis nicht betreten.",
+  "ewma": -0.2,
+  "text": "Eis möglich (Frostsumme 30 Tage 29,6 K·d, Luft-Mittel -0,2 °C). Eis nicht betreten.",
   "evidenz": "Heuristik"
+ },
+ "satellite": {
+  "scene": "S2A_32TNT_20261108_1_L2A",
+  "time": 1794133670848,
+  "cloudCover": 6,
+  "satellit": "sentinel-2a",
+  "stufe": "klar",
+  "ndti": -0.779,
+  "ndci": null,
+  "color": "#2e766c",
+  "refl": {
+   "blue": 0.0253,
+   "green": 0.0306,
+   "red": 0.0038,
+   "re1": 0.0008
+  },
+  "source": "sentinel-2",
+  "status": "ok"
  }
 }

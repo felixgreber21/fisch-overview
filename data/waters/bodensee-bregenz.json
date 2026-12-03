@@ -1,25 +1,21 @@
 {
  "id": "bodensee-bregenz",
  "name": "Bodensee (Obersee, Bregenz)",
- "generatedAt": 1796231775942,
+ "generatedAt": 1796258422830,
  "example": false,
  "exampleNote": null,
  "level": {
   "value": 275,
   "unit": "cm",
-  "time": 1796230500000,
+  "time": 1796257500000,
   "source": "vowis-bodensee",
   "status": "ok",
   "plausible": true,
   "note": null,
   "ref": "über Pegelnullpunkt 392,14 m ü. A. (Pegel Bregenz)",
-  "trend24": -1,
+  "trend24": 0,
   "trendBasis": "aktueller Wert minus Tagesmittel gestern",
   "daily": [
-   {
-    "date": "2026-11-02",
-    "value": 255
-   },
    {
     "date": "2026-11-03",
     "value": 255
@@ -135,25 +131,29 @@
    {
     "date": "2026-12-01",
     "value": 276
+   },
+   {
+    "date": "2026-12-02",
+    "value": 275
    }
   ],
   "lastDaily": {
-   "date": "2026-12-01",
-   "value": 276
+   "date": "2026-12-02",
+   "value": 275
   }
  },
  "flow": null,
  "waterTemp": {
   "kind": "gemessen",
-  "value": 9.8,
-  "time": 1796230500000,
+  "value": 9.2,
+  "time": 1796257500000,
   "depth": "0,5 m",
   "source": "vowis-bodensee",
   "status": "ok",
   "plausible": true,
   "note": null,
   "deep": {
-   "value": 8.7,
+   "value": 8.4,
    "depth": "2,5 m"
   },
   "daily": [
@@ -291,7 +291,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796231775942,
   "elevation": 395,
   "modelElevation": 395,
@@ -2558,7 +2558,8 @@
     4.1,
     4.2
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 503)."
  },
  "airDaily": [
   {
@@ -2834,5 +2835,23 @@
    "mean": 2.6
   }
  ],
- "ice": null
+ "ice": null,
+ "satellite": {
+  "scene": "S2B_32TNT_20261201_0_L2A",
+  "time": 1796120868075,
+  "cloudCover": 32,
+  "satellit": "sentinel-2b",
+  "stufe": "klar",
+  "ndti": -0.688,
+  "ndci": null,
+  "color": "#255059",
+  "refl": {
+   "blue": 0.0166,
+   "green": 0.013,
+   "red": 0.0024,
+   "re1": 0.0001
+  },
+  "source": "sentinel-2",
+  "status": "ok"
+ }
 }
