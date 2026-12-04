@@ -1,7 +1,7 @@
 {
  "id": "bodensee-bregenz",
  "name": "Bodensee (Obersee, Bregenz)",
- "generatedAt": 1796344040419,
+ "generatedAt": 1796344199892,
  "example": false,
  "exampleNote": null,
  "level": {
@@ -145,7 +145,7 @@
  "flow": null,
  "waterTemp": {
   "kind": "gemessen",
-  "value": 8.1,
+  "value": 8,
   "time": 1796343300000,
   "depth": "0,5 m",
   "source": "vowis-bodensee",
@@ -292,7 +292,7 @@
  "weather": {
   "source": "open-meteo",
   "status": "ok",
-  "fetchedAt": 1796344040419,
+  "fetchedAt": 1796344199892,
   "elevation": 395,
   "modelElevation": 395,
   "hourly": {

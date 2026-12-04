@@ -1,7 +1,7 @@
 {
  "id": "seewaldsee",
  "name": "Seewaldsee (Fontanella)",
- "generatedAt": 1796344040419,
+ "generatedAt": 1796344199892,
  "example": false,
  "exampleNote": null,
  "level": null,
@@ -11,7 +11,7 @@
   "value": 0.7,
   "lo": 0,
   "hi": 4.7,
-  "time": 1796344040419,
+  "time": 1796344199892,
   "source": "modell",
   "status": "ok",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
@@ -100,7 +100,7 @@
  "weather": {
   "source": "open-meteo",
   "status": "ok",
-  "fetchedAt": 1796344040419,
+  "fetchedAt": 1796344199892,
   "elevation": 1132,
   "modelElevation": 1132,
   "hourly": {

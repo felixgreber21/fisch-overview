@@ -1,7 +1,7 @@
 {
  "id": "koblacher-kanal",
  "name": "Koblacher Kanal",
- "generatedAt": 1796344040419,
+ "generatedAt": 1796344199892,
  "example": false,
  "exampleNote": null,
  "level": {
@@ -45,7 +45,7 @@
  "weather": {
   "source": "open-meteo",
   "status": "ok",
-  "fetchedAt": 1796344040419,
+  "fetchedAt": 1796344199892,
   "elevation": 422,
   "modelElevation": 422,
   "hourly": {
