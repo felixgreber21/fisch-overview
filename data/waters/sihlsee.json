@@ -1,30 +1,22 @@
 {
  "id": "sihlsee",
  "name": "Sihlsee (Einsiedeln, Schweiz)",
- "generatedAt": 1796557064110,
+ "generatedAt": 1796599633842,
  "example": false,
  "exampleNote": null,
  "level": null,
  "flow": null,
  "waterTemp": {
   "kind": "geschaetzt",
-  "value": 1.5,
+  "value": 1.2,
   "lo": 0,
-  "hi": 5.5,
-  "time": 1796557064110,
+  "hi": 5.2,
+  "time": 1796599633842,
   "source": "modell",
-  "status": "ok",
+  "status": "stale",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
   "modellVersion": 1,
   "tage": [
-   {
-    "date": "2026-12-05",
-    "wert": 1.8,
-    "lo": 0,
-    "hi": 5.8,
-    "ewma": 1.8,
-    "prognose": false
-   },
    {
     "date": "2026-12-06",
     "wert": 1.5,
@@ -39,7 +31,7 @@
     "lo": 0,
     "hi": 5.2,
     "ewma": 1.2,
-    "prognose": true
+    "prognose": false
    },
    {
     "date": "2026-12-08",
@@ -99,7 +91,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796557064110,
   "elevation": 889,
   "modelElevation": 889,
@@ -2366,7 +2358,8 @@
     6.7,
     8.7
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {
@@ -2644,9 +2637,9 @@
  ],
  "ice": {
   "stufe": "moeglich",
-  "frostsumme": 9.4,
-  "ewma": 1.5,
-  "text": "Eis möglich (Frostsumme 30 Tage 9,4 K·d, Luft-Mittel 1,5 °C). Eis nicht betreten.",
+  "frostsumme": 10.3,
+  "ewma": 1.2,
+  "text": "Eis möglich (Frostsumme 30 Tage 10,3 K·d, Luft-Mittel 1,2 °C). Eis nicht betreten.",
   "evidenz": "Heuristik"
  },
  "satellite": {

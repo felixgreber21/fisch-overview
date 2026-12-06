@@ -1,13 +1,13 @@
 {
  "id": "koblacher-kanal",
  "name": "Koblacher Kanal",
- "generatedAt": 1796557064110,
+ "generatedAt": 1796599633842,
  "example": false,
  "exampleNote": null,
  "level": {
-  "value": 55,
+  "value": 57,
   "unit": "cm",
-  "time": 1796556300000,
+  "time": 1796597700000,
   "source": "vowis-abfluss",
   "status": "ok",
   "station": "Lustenau (Hofsteig)",
@@ -15,9 +15,9 @@
   "ref": "über Pegelnullpunkt 399,52 m ü. A. (Pegel Lustenau)"
  },
  "flow": {
-  "value": 0.323,
+  "value": 0.363,
   "unit": "m³/s",
-  "time": 1796556300000,
+  "time": 1796597700000,
   "source": "vowis-abfluss",
   "status": "ok",
   "station": "Lustenau (Hofsteig)",
@@ -27,8 +27,8 @@
  },
  "waterTemp": {
   "kind": "gemessen",
-  "value": 5.7,
-  "time": 1796556300000,
+  "value": 5.6,
+  "time": 1796597700000,
   "depth": "Pegel",
   "source": "vowis-abfluss",
   "status": "ok",
@@ -44,7 +44,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796557064110,
   "elevation": 422,
   "modelElevation": 422,
@@ -2311,7 +2311,8 @@
     9.8,
     9.4
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {

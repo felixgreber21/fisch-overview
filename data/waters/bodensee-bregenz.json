@@ -1,7 +1,7 @@
 {
  "id": "bodensee-bregenz",
  "name": "Bodensee (Obersee, Bregenz)",
- "generatedAt": 1796557064110,
+ "generatedAt": 1796599633842,
  "example": false,
  "exampleNote": null,
  "level": {
@@ -9,9 +9,9 @@
   "unit": "cm",
   "time": 1796556300000,
   "source": "vowis-bodensee",
-  "status": "ok",
+  "status": "stale",
   "plausible": true,
-  "note": null,
+  "note": "Abruf fehlgeschlagen (VoWIS Bodensee: Tabelle \"seemesswerte\" nicht gefunden). Letzter gültiger Wert.",
   "ref": "über Pegelnullpunkt 392,14 m ü. A. (Pegel Bregenz)",
   "trend24": 0,
   "trendBasis": "aktueller Wert minus Tagesmittel gestern",
@@ -149,9 +149,9 @@
   "time": 1796556300000,
   "depth": "0,5 m",
   "source": "vowis-bodensee",
-  "status": "ok",
+  "status": "stale",
   "plausible": true,
-  "note": null,
+  "note": "Abruf fehlgeschlagen (VoWIS Bodensee: Tabelle \"seemesswerte\" nicht gefunden). Letzter gültiger Wert.",
   "deep": {
    "value": 7.8,
    "depth": "2,5 m"
@@ -291,7 +291,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1796557064110,
   "elevation": 395,
   "modelElevation": 395,
@@ -2558,7 +2558,8 @@
     7.9,
     12.1
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {
