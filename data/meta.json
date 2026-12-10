@@ -1,38 +1,38 @@
 {
- "generatedAt": 1796905332306,
+ "generatedAt": 1796946776760,
  "example": false,
  "exampleNote": null,
- "today": "2026-12-10",
+ "today": "2026-12-11",
  "sources": {
   "vowis-bodensee": {
-   "status": "ok",
-   "lastAttempt": 1796905332306,
-   "message": null,
+   "status": "error",
+   "lastAttempt": 1796946776760,
+   "message": "VoWIS Bodensee: Tabelle \"seemesswerte\" nicht gefunden",
    "lastSuccess": 1796905332306
   },
   "vowis-abfluss": {
    "status": "ok",
-   "lastAttempt": 1796905332306,
+   "lastAttempt": 1796946776760,
    "message": null,
-   "lastSuccess": 1796905332306
+   "lastSuccess": 1796946776760
   },
   "ages-badegewaesser": {
    "status": "ok",
-   "lastAttempt": 1796905332306,
+   "lastAttempt": 1796946776760,
    "message": null,
-   "lastSuccess": 1796905332306
+   "lastSuccess": 1796946776760
   },
   "open-meteo": {
    "status": "ok",
-   "lastAttempt": 1796905332306,
+   "lastAttempt": 1796946776760,
    "message": null,
-   "lastSuccess": 1796905332306
+   "lastSuccess": 1796946776760
   },
   "sentinel-2": {
    "status": "ok",
-   "lastAttempt": 1796905332306,
+   "lastAttempt": 1796946776760,
    "message": null,
-   "lastSuccess": 1796905332306
+   "lastSuccess": 1796946776760
   }
  }
 }
