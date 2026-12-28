@@ -342,6 +342,12 @@
    "level_cm": 281,
    "flow_m3s": null,
    "temp_c": 6.6
+  },
+  {
+   "t": 1798499400000,
+   "level_cm": 281,
+   "flow_m3s": null,
+   "temp_c": 6.7
   }
  ]
 }
