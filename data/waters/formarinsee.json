@@ -1,7 +1,7 @@
 {
  "id": "formarinsee",
  "name": "Formarinsee",
- "generatedAt": 1798716613100,
+ "generatedAt": 1798759013553,
  "example": false,
  "exampleNote": null,
  "level": null,
@@ -11,20 +11,12 @@
   "value": 0,
   "lo": 0,
   "hi": 4,
-  "time": 1798716613100,
+  "time": 1798759013553,
   "source": "modell",
-  "status": "ok",
+  "status": "stale",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
   "modellVersion": 1,
   "tage": [
-   {
-    "date": "2026-12-30",
-    "wert": 0,
-    "lo": 0,
-    "hi": 4,
-    "ewma": -0.2,
-    "prognose": false
-   },
    {
     "date": "2026-12-31",
     "wert": 0,
@@ -39,7 +31,7 @@
     "lo": 0,
     "hi": 4,
     "ewma": -0.9,
-    "prognose": true
+    "prognose": false
    },
    {
     "date": "2027-01-02",
@@ -99,7 +91,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1798716613100,
   "elevation": 1793,
   "modelElevation": 1793,
@@ -2366,7 +2358,8 @@
     9.2,
     4.6
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {
@@ -2643,10 +2636,10 @@
   }
  ],
  "ice": {
-  "stufe": "moeglich",
-  "frostsumme": 36.8,
-  "ewma": -0.4,
-  "text": "Eis möglich (Frostsumme 30 Tage 36,8 K·d, Luft-Mittel -0,4 °C). Eis nicht betreten.",
+  "stufe": "wahrscheinlich",
+  "frostsumme": 42.4,
+  "ewma": -0.9,
+  "text": "Eisbedeckung wahrscheinlich (Frostsumme 30 Tage 42,4 K·d, Luft-Mittel -0,9 °C). Eis nicht betreten.",
   "evidenz": "Heuristik"
  },
  "satellite": {

@@ -1,13 +1,13 @@
 {
  "id": "koblacher-kanal",
  "name": "Koblacher Kanal",
- "generatedAt": 1798716613100,
+ "generatedAt": 1798759013553,
  "example": false,
  "exampleNote": null,
  "level": {
-  "value": 70,
+  "value": 79,
   "unit": "cm",
-  "time": 1798715700000,
+  "time": 1798758300000,
   "source": "vowis-abfluss",
   "status": "ok",
   "station": "Lustenau (Hofsteig)",
@@ -15,20 +15,20 @@
   "ref": "über Pegelnullpunkt 399,52 m ü. A. (Pegel Lustenau)"
  },
  "flow": {
-  "value": 0.636,
+  "value": 0.851,
   "unit": "m³/s",
-  "time": 1798715700000,
+  "time": 1798758300000,
   "source": "vowis-abfluss",
   "status": "ok",
   "station": "Lustenau (Hofsteig)",
   "note": "Pegel am selben Gewässer (Rheintal-Binnenkanal, Fluss-km 1,85), rund 17 km flussab von Koblach – nicht direkt am Angelplatz.",
   "klasse": "MJNQ-MQ",
-  "trend24pct": -4
+  "trend24pct": 26
  },
  "waterTemp": {
   "kind": "gemessen",
-  "value": 7,
-  "time": 1798715700000,
+  "value": 6.8,
+  "time": 1798758300000,
   "depth": "Pegel",
   "source": "vowis-abfluss",
   "status": "ok",
@@ -44,7 +44,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1798716613100,
   "elevation": 422,
   "modelElevation": 422,
@@ -2311,7 +2311,8 @@
     10.8,
     8.1
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {

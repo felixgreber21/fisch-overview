@@ -1,7 +1,7 @@
 {
  "id": "spullersee",
  "name": "Spullersee",
- "generatedAt": 1798716613100,
+ "generatedAt": 1798759013553,
  "example": false,
  "exampleNote": null,
  "level": null,
@@ -11,20 +11,12 @@
   "value": 0,
   "lo": 0,
   "hi": 4,
-  "time": 1798716613100,
+  "time": 1798759013553,
   "source": "modell",
-  "status": "ok",
+  "status": "stale",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
   "modellVersion": 1,
   "tage": [
-   {
-    "date": "2026-12-30",
-    "wert": 0,
-    "lo": 0,
-    "hi": 4,
-    "ewma": -0.4,
-    "prognose": false
-   },
    {
     "date": "2026-12-31",
     "wert": 0,
@@ -39,7 +31,7 @@
     "lo": 0,
     "hi": 4,
     "ewma": -1.1,
-    "prognose": true
+    "prognose": false
    },
    {
     "date": "2027-01-02",
@@ -99,7 +91,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1798716613100,
   "elevation": 1826,
   "modelElevation": 1826,
@@ -2366,7 +2358,8 @@
     9.2,
     6.3
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {
@@ -2644,9 +2637,9 @@
  ],
  "ice": {
   "stufe": "wahrscheinlich",
-  "frostsumme": 40.7,
-  "ewma": -0.6,
-  "text": "Eisbedeckung wahrscheinlich (Frostsumme 30 Tage 40,7 K·d, Luft-Mittel -0,6 °C). Eis nicht betreten.",
+  "frostsumme": 46.5,
+  "ewma": -1.1,
+  "text": "Eisbedeckung wahrscheinlich (Frostsumme 30 Tage 46,5 K·d, Luft-Mittel -1,1 °C). Eis nicht betreten.",
   "evidenz": "Heuristik"
  },
  "satellite": {

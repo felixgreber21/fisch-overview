@@ -1,30 +1,22 @@
 {
  "id": "seewaldsee",
  "name": "Seewaldsee (Fontanella)",
- "generatedAt": 1798716613100,
+ "generatedAt": 1798759013553,
  "example": false,
  "exampleNote": null,
  "level": null,
  "flow": null,
  "waterTemp": {
   "kind": "geschaetzt",
-  "value": 1.3,
+  "value": 1,
   "lo": 0,
-  "hi": 5.3,
-  "time": 1798716613100,
+  "hi": 5,
+  "time": 1798759013553,
   "source": "modell",
-  "status": "ok",
+  "status": "stale",
   "methode": "Exponentiell gewichteter gleitender Mittelwert (EWMA) der Tagesmittel der Lufttemperatur auf Seehöhe (Open-Meteo, Parameter 'elevation'), plus jahreszeitlicher Aufschlag, nach unten bei 0 °C begrenzt.",
   "modellVersion": 1,
   "tage": [
-   {
-    "date": "2026-12-30",
-    "wert": 1.4,
-    "lo": 0,
-    "hi": 5.4,
-    "ewma": 1.4,
-    "prognose": false
-   },
    {
     "date": "2026-12-31",
     "wert": 1.3,
@@ -39,7 +31,7 @@
     "lo": 0,
     "hi": 5,
     "ewma": 1,
-    "prognose": true
+    "prognose": false
    },
    {
     "date": "2027-01-02",
@@ -99,7 +91,7 @@
  },
  "weather": {
   "source": "open-meteo",
-  "status": "ok",
+  "status": "stale",
   "fetchedAt": 1798716613100,
   "elevation": 1132,
   "modelElevation": 1132,
@@ -2366,7 +2358,8 @@
     7.7,
     9.4
    ]
-  }
+  },
+  "note": "Abruf fehlgeschlagen (HTTP 429)."
  },
  "airDaily": [
   {
@@ -2644,9 +2637,9 @@
  ],
  "ice": {
   "stufe": "moeglich",
-  "frostsumme": 7.6,
-  "ewma": 1.3,
-  "text": "Eis möglich (Frostsumme 30 Tage 7,6 K·d, Luft-Mittel 1,3 °C). Eis nicht betreten.",
+  "frostsumme": 9.4,
+  "ewma": 1,
+  "text": "Eis möglich (Frostsumme 30 Tage 9,4 K·d, Luft-Mittel 1 °C). Eis nicht betreten.",
   "evidenz": "Heuristik"
  },
  "satellite": {
