@@ -1,38 +1,38 @@
 {
- "generatedAt": 1798672651277,
+ "generatedAt": 1798716613100,
  "example": false,
  "exampleNote": null,
  "today": "2026-12-31",
  "sources": {
   "vowis-bodensee": {
    "status": "ok",
-   "lastAttempt": 1798672651277,
+   "lastAttempt": 1798716613100,
    "message": null,
-   "lastSuccess": 1798672651277
+   "lastSuccess": 1798716613100
   },
   "vowis-abfluss": {
    "status": "ok",
-   "lastAttempt": 1798672651277,
+   "lastAttempt": 1798716613100,
    "message": null,
-   "lastSuccess": 1798672651277
+   "lastSuccess": 1798716613100
   },
   "ages-badegewaesser": {
    "status": "ok",
-   "lastAttempt": 1798672651277,
+   "lastAttempt": 1798716613100,
    "message": null,
-   "lastSuccess": 1798672651277
+   "lastSuccess": 1798716613100
   },
   "open-meteo": {
    "status": "ok",
-   "lastAttempt": 1798672651277,
+   "lastAttempt": 1798716613100,
    "message": null,
-   "lastSuccess": 1798672651277
+   "lastSuccess": 1798716613100
   },
   "sentinel-2": {
    "status": "ok",
-   "lastAttempt": 1798672651277,
+   "lastAttempt": 1798716613100,
    "message": null,
-   "lastSuccess": 1798672651277
+   "lastSuccess": 1798716613100
   }
  }
 }
